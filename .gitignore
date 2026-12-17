@@ -1,0 +1,5 @@
+node_modules/
+tests/output-*.png
+__pycache__/
+*.zip
+dist-release/

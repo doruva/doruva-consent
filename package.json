@@ -1,0 +1,19 @@
+{
+  "name": "doruva-consent",
+  "version": "1.0.0",
+  "description": "Free, dependency-free cookie consent for KVKK and GDPR with Google Consent Mode v2. Works on any website; WordPress plugin included.",
+  "license": "GPL-2.0-or-later",
+  "author": "Doruva (https://doruva.com)",
+  "homepage": "https://github.com/doruva/doruva-consent",
+  "repository": { "type": "git", "url": "https://github.com/doruva/doruva-consent.git" },
+  "type": "module",
+  "main": "dist/doruva-consent.esm.js",
+  "files": ["dist", "src", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && python tests/run.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0"
+  }
+}

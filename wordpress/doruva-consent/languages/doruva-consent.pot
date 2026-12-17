@@ -1,0 +1,737 @@
+# Copyright (C) 2026 Doruva
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Doruva Consent 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/doruva-consent\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17T18:19:03+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: doruva-consent\n"
+
+#. Plugin Name of the plugin
+#: doruva-consent.php
+msgid "Doruva Consent"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: doruva-consent.php
+msgid "https://github.com/doruva/doruva-consent"
+msgstr ""
+
+#. Description of the plugin
+#: doruva-consent.php
+msgid "Free KVKK and GDPR cookie consent with Google Consent Mode v2: blocks analytics, advertising and embeds until the visitor allows them, keeps consent records and builds the cookie policy."
+msgstr ""
+
+#. Author of the plugin
+#: doruva-consent.php
+msgid "Doruva"
+msgstr ""
+
+#. Author URI of the plugin
+#: doruva-consent.php
+msgid "https://github.com/doruva"
+msgstr ""
+
+#: includes/class-admin.php:35
+#: includes/class-admin.php:228
+msgid "Cookie Consent"
+msgstr ""
+
+#: includes/class-admin.php:45
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:82
+#: includes/class-admin.php:134
+#: includes/class-log.php:189
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#. translators: %d: HTTP status
+#: includes/class-admin.php:101
+#, php-format
+msgid "HTTP %d"
+msgstr ""
+
+#: includes/class-admin.php:161
+msgid "On"
+msgstr ""
+
+#: includes/class-admin.php:203
+msgid "— Select —"
+msgstr ""
+
+#: includes/class-admin.php:220
+msgid "General"
+msgstr ""
+
+#: includes/class-admin.php:221
+msgid "Services"
+msgstr ""
+
+#: includes/class-admin.php:222
+msgid "Cookies"
+msgstr ""
+
+#: includes/class-admin.php:223
+msgid "Texts"
+msgstr ""
+
+#: includes/class-admin.php:224
+msgid "Consent records"
+msgstr ""
+
+#: includes/class-admin.php:229
+msgid "KVKK and GDPR compliant cookie consent with Google Consent Mode v2. Nothing that needs consent runs before the visitor allows it."
+msgstr ""
+
+#: includes/class-admin.php:304
+msgid "Google Site Kit sends the Google Consent Mode signals on this site, so this plugin leaves them to Site Kit and passes your visitors' choices to it through the WP Consent API."
+msgstr ""
+
+#: includes/class-admin.php:307
+msgid "Select or create a cookie policy page. The banner links to it, and KVKK requires the information notice to be available before consent."
+msgstr ""
+
+#: includes/class-admin.php:307
+msgid "Create a cookie policy page"
+msgstr ""
+
+#: includes/class-admin.php:310
+msgid "No services are selected for blocking yet. Scan the site to find the analytics, advertising and embed services it uses."
+msgstr ""
+
+#: includes/class-admin.php:310
+msgid "Scan the site"
+msgstr ""
+
+#: includes/class-admin.php:320
+msgid "Show the cookie banner"
+msgstr ""
+
+#: includes/class-admin.php:321
+msgid "Cookie policy page"
+msgstr ""
+
+#: includes/class-admin.php:322
+msgid "Privacy notice page (aydınlatma metni)"
+msgstr ""
+
+#: includes/class-admin.php:323
+#: includes/class-admin.php:477
+msgid "Categories"
+msgstr ""
+
+#: includes/class-admin.php:324
+msgid "Necessary (always on)"
+msgstr ""
+
+#: includes/class-admin.php:328
+msgid "Show only the categories your site really uses."
+msgstr ""
+
+#: includes/class-admin.php:329
+msgid "Layout"
+msgstr ""
+
+#: includes/class-admin.php:329
+msgid "Box in a corner"
+msgstr ""
+
+#: includes/class-admin.php:329
+msgid "Bar"
+msgstr ""
+
+#: includes/class-admin.php:329
+msgid "Centre (dialog)"
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Position"
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Left / bottom"
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Right"
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Top (bar only)"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "Colour scheme"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "Follow the visitor's system"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "Light"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "Dark"
+msgstr ""
+
+#: includes/class-admin.php:332
+msgid "Button colour"
+msgstr ""
+
+#: includes/class-admin.php:332
+msgid "Accept, Reject and Settings always share this colour so no choice is pushed."
+msgstr ""
+
+#: includes/class-admin.php:333
+#: includes/class-admin.php:433
+msgid "Transfer abroad notice"
+msgstr ""
+
+#: includes/class-admin.php:333
+msgid "Tells visitors that some providers process data outside Türkiye (KVKK art. 9)."
+msgstr ""
+
+#: includes/class-admin.php:334
+msgid "Link to Google's data use page"
+msgstr ""
+
+#: includes/class-admin.php:334
+msgid "Google's EU User Consent Policy audits look for a link to <a href=\"https://business.safety.google/privacy/\" target=\"_blank\" rel=\"noopener\">business.safety.google/privacy</a> when Google services are used."
+msgstr ""
+
+#: includes/class-admin.php:335
+msgid "Floating settings button"
+msgstr ""
+
+#: includes/class-admin.php:335
+msgid "Lets visitors change or withdraw consent as easily as they gave it. You can also add <code>[doruva_cookie_settings]</code> or a link to <code>#cookie-settings</code> anywhere, e.g. in the footer."
+msgstr ""
+
+#: includes/class-admin.php:336
+msgid "Remember the choice for"
+msgstr ""
+
+#: includes/class-admin.php:336
+#: includes/class-admin.php:338
+msgid "days"
+msgstr ""
+
+#: includes/class-admin.php:336
+msgid "Visitors are asked again after this period. The KVKK guide uses 365 days in its example."
+msgstr ""
+
+#: includes/class-admin.php:337
+msgid "Keep consent records"
+msgstr ""
+
+#: includes/class-admin.php:337
+msgid "Stores a random consent ID, time, choices, policy revision and a shortened IP address as proof of consent."
+msgstr ""
+
+#: includes/class-admin.php:338
+msgid "Delete records after"
+msgstr ""
+
+#. translators: %d: revision number
+#: includes/class-admin.php:340
+msgid "Ask everyone again"
+msgstr ""
+
+#. translators: %d: revision number
+#: includes/class-admin.php:340
+#, php-format
+msgid "Start a new policy revision (now %d)"
+msgstr ""
+
+#. translators: %d: revision number
+#: includes/class-admin.php:340
+msgid "Use it when the purposes or providers change. Adding categories or services does this automatically."
+msgstr ""
+
+#. translators: 1: number of pages, 2: list of services
+#: includes/class-admin.php:360
+#, php-format
+msgid "Scanned %1$d pages. Found and enabled: %2$s."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-admin.php:364
+#, php-format
+msgid "The site could not load its own pages (%s). Some hosts block these requests; select the services below by hand."
+msgstr ""
+
+#. translators: %d: number of pages
+#: includes/class-admin.php:368
+#, php-format
+msgid "Scanned %d pages. No known service was found; select any that load only on other pages."
+msgstr ""
+
+#: includes/class-admin.php:373
+msgid "Block until consent"
+msgstr ""
+
+#: includes/class-admin.php:377
+msgid "Selected services are rewritten in the page output so they load only after their category is allowed, and their cookies are listed in the banner and the policy. Other scripts can be blocked by adding type=\"text/plain\" data-consent=\"analytics\" (or functional, marketing) to the script tag."
+msgstr ""
+
+#: includes/class-admin.php:378
+msgid "Scan the site again"
+msgstr ""
+
+#: includes/class-admin.php:382
+msgid "Google Consent Mode"
+msgstr ""
+
+#: includes/class-admin.php:384
+msgid "Basic: Google tags wait for consent (recommended for KVKK)"
+msgstr ""
+
+#: includes/class-admin.php:385
+msgid "Advanced: Google tags load with consent denied and send cookieless pings"
+msgstr ""
+
+#: includes/class-admin.php:387
+msgid "Both send the v2 signals (ad_storage, ad_user_data, ad_personalization, analytics_storage). Basic sends nothing to Google before consent. Advanced lets Google model conversions but sends cookieless requests to servers abroad before consent; choose it only if your legal assessment allows it."
+msgstr ""
+
+#: includes/class-admin.php:389
+msgid "Redact ad click IDs while ads are denied"
+msgstr ""
+
+#: includes/class-admin.php:389
+msgid "Sets <code>ads_data_redaction</code>."
+msgstr ""
+
+#: includes/class-admin.php:390
+msgid "Pass ad click IDs through URLs"
+msgstr ""
+
+#: includes/class-admin.php:390
+msgid "Sets <code>url_passthrough</code> to keep conversion measurement when cookies are denied."
+msgstr ""
+
+#: includes/class-admin.php:391
+msgid "Also block Google Tag Manager"
+msgstr ""
+
+#: includes/class-admin.php:391
+msgid "Off by default: GTM itself sets no cookies and its tags follow the consent signals. Turn on to keep the whole container off until analytics consent."
+msgstr ""
+
+#: includes/class-admin.php:400
+msgid "Cookies of the selected services are listed automatically. Add the cookies of your theme and other plugins here (KVKK asks for name, purpose, duration, provider and party)."
+msgstr ""
+
+#: includes/class-admin.php:401
+#: includes/class-policy.php:74
+msgid "Cookie"
+msgstr ""
+
+#: includes/class-admin.php:401
+msgid "Category"
+msgstr ""
+
+#: includes/class-admin.php:401
+#: includes/class-policy.php:74
+msgid "Provider"
+msgstr ""
+
+#: includes/class-admin.php:401
+#: includes/class-policy.php:74
+msgid "Purpose"
+msgstr ""
+
+#: includes/class-admin.php:401
+#: includes/class-policy.php:74
+msgid "Duration"
+msgstr ""
+
+#: includes/class-admin.php:401
+#: includes/class-policy.php:74
+msgid "Party"
+msgstr ""
+
+#: includes/class-admin.php:401
+#: includes/class-policy.php:74
+msgid "Country"
+msgstr ""
+
+#: includes/class-admin.php:416
+#: includes/class-policy.php:76
+msgid "First party"
+msgstr ""
+
+#: includes/class-admin.php:416
+#: includes/class-policy.php:76
+msgid "Third party"
+msgstr ""
+
+#: includes/class-admin.php:418
+msgid "Remove"
+msgstr ""
+
+#: includes/class-admin.php:421
+msgid "Add cookie"
+msgstr ""
+
+#: includes/class-admin.php:431
+msgid "Banner title"
+msgstr ""
+
+#: includes/class-admin.php:432
+msgid "Banner text ({policy} becomes the policy link)"
+msgstr ""
+
+#: includes/class-admin.php:434
+msgid "Accept button"
+msgstr ""
+
+#: includes/class-admin.php:435
+msgid "Reject button"
+msgstr ""
+
+#: includes/class-admin.php:436
+msgid "Settings button"
+msgstr ""
+
+#: includes/class-admin.php:437
+msgid "Settings dialog text"
+msgstr ""
+
+#: includes/class-admin.php:440
+msgid "Leave empty to use the built-in texts, which follow the KVKK cookie guide. Do not write \"by using the site you accept cookies\": that is not valid consent."
+msgstr ""
+
+#: includes/class-admin.php:459
+msgid "Accept all (banner)"
+msgstr ""
+
+#: includes/class-admin.php:460
+msgid "Reject all (banner)"
+msgstr ""
+
+#: includes/class-admin.php:461
+msgid "Accept all (settings)"
+msgstr ""
+
+#: includes/class-admin.php:462
+msgid "Reject all (settings)"
+msgstr ""
+
+#: includes/class-admin.php:463
+msgid "Custom choice"
+msgstr ""
+
+#: includes/class-admin.php:464
+msgid "Allowed from an embed"
+msgstr ""
+
+#: includes/class-admin.php:466
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/class-admin.php:468
+#: includes/class-admin.php:487
+msgid "No records yet."
+msgstr ""
+
+#: includes/class-admin.php:474
+msgid "Export all records (CSV)"
+msgstr ""
+
+#. translators: %d: days
+#: includes/class-admin.php:476
+#, php-format
+msgid "Records are deleted automatically after %d days. IP addresses are stored shortened (the last block is removed)."
+msgstr ""
+
+#: includes/class-admin.php:477
+msgid "Time (UTC)"
+msgstr ""
+
+#: includes/class-admin.php:477
+msgid "Consent ID"
+msgstr ""
+
+#: includes/class-admin.php:477
+msgid "Choice"
+msgstr ""
+
+#: includes/class-admin.php:477
+msgid "Revision"
+msgstr ""
+
+#: includes/class-admin.php:477
+msgid "Page"
+msgstr ""
+
+#: includes/class-admin.php:477
+msgid "IP (shortened)"
+msgstr ""
+
+#: includes/class-frontend.php:63
+msgid "Stores your cookie choices."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/class-frontend.php:65
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-policy.php:35
+msgid "Necessary"
+msgstr ""
+
+#: includes/class-policy.php:36
+msgid "Functional"
+msgstr ""
+
+#: includes/class-policy.php:37
+msgid "Analytics"
+msgstr ""
+
+#: includes/class-policy.php:38
+msgid "Marketing"
+msgstr ""
+
+#: includes/class-policy.php:49
+msgid "Necessary for the service you request or for our legitimate interest in running a secure site (KVKK art. 5/2-c and 5/2-f). No consent is asked."
+msgstr ""
+
+#: includes/class-policy.php:50
+#: includes/class-policy.php:51
+#: includes/class-policy.php:52
+msgid "Your explicit consent (KVKK art. 5/1)."
+msgstr ""
+
+#: includes/class-policy.php:69
+msgid "Legal basis:"
+msgstr ""
+
+#: includes/class-policy.php:71
+msgid "No cookies of this category are used."
+msgstr ""
+
+#: includes/class-policy.php:90
+msgid "Cookie settings"
+msgstr ""
+
+#. translators: 1: site name, 2: site URL
+#: includes/class-policy.php:111
+#, php-format
+msgid "This cookie policy explains which cookies %1$s (%2$s) uses, for which purposes and on which legal basis, and how you can manage your choices. It is part of our privacy notice under the Turkish Personal Data Protection Law No. 6698 (KVKK)."
+msgstr ""
+
+#: includes/class-policy.php:112
+msgid "Data controller"
+msgstr ""
+
+#: includes/class-policy.php:113
+msgid "[Company title, address, KEP or e-mail address, MERSİS number]"
+msgstr ""
+
+#: includes/class-policy.php:114
+msgid "What is a cookie?"
+msgstr ""
+
+#: includes/class-policy.php:115
+msgid "Cookies are small text files that a website stores in your browser. Similar technologies (local storage, pixels) are treated in the same way in this policy."
+msgstr ""
+
+#: includes/class-policy.php:116
+msgid "Cookies we use"
+msgstr ""
+
+#: includes/class-policy.php:117
+msgid "Necessary cookies are always active because the site cannot work without them. All other cookies are used only after you allow their category, and you can withdraw your consent at any time."
+msgstr ""
+
+#: includes/class-policy.php:119
+msgid "Transfers abroad"
+msgstr ""
+
+#: includes/class-policy.php:120
+msgid "Some analytics and advertising providers listed above process data on servers outside Türkiye. These transfers take place only after you allow the related category and in line with article 9 of KVKK. [Describe the transfer mechanism used, e.g. the standard contract signed with the provider and notified to the Authority.]"
+msgstr ""
+
+#: includes/class-policy.php:121
+msgid "Managing and withdrawing your consent"
+msgstr ""
+
+#: includes/class-policy.php:122
+msgid "You can change or withdraw your choices at any time with the cookie icon in the corner of the page or with this link:"
+msgstr ""
+
+#: includes/class-policy.php:123
+msgid "You can also delete or block cookies in your browser settings; some parts of the site may then not work as expected."
+msgstr ""
+
+#: includes/class-policy.php:124
+msgid "Your rights"
+msgstr ""
+
+#: includes/class-policy.php:125
+msgid "Under article 11 of KVKK you may ask whether your personal data is processed, request information, ask for correction or deletion, object to results produced by automated analysis and claim compensation. Send your request to the data controller address above in line with the Communiqué on the Procedures and Principles of Application to the Data Controller."
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-policy.php:127
+#, php-format
+msgid "Last updated: %s"
+msgstr ""
+
+#: includes/class-policy.php:141
+msgid "Cookie Policy"
+msgstr ""
+
+#: includes/class-services.php:35
+#: includes/class-services.php:115
+msgid "Distinguishes visitors for statistics."
+msgstr ""
+
+#: includes/class-services.php:35
+#: includes/class-services.php:36
+#: includes/class-services.php:131
+msgid "2 years"
+msgstr ""
+
+#: includes/class-services.php:35
+#: includes/class-services.php:36
+#: includes/class-services.php:45
+#: includes/class-services.php:46
+#: includes/class-services.php:62
+#: includes/class-services.php:63
+#: includes/class-services.php:71
+#: includes/class-services.php:72
+#: includes/class-services.php:80
+#: includes/class-services.php:81
+#: includes/class-services.php:106
+#: includes/class-services.php:107
+#: includes/class-services.php:123
+#: includes/class-services.php:131
+#: includes/class-services.php:140
+msgid "USA"
+msgstr ""
+
+#: includes/class-services.php:36
+msgid "Keeps the session state for statistics."
+msgstr ""
+
+#: includes/class-services.php:45
+#: includes/class-services.php:80
+#: includes/class-services.php:81
+msgid "Measures ad conversions."
+msgstr ""
+
+#: includes/class-services.php:45
+#: includes/class-services.php:62
+#: includes/class-services.php:63
+#: includes/class-services.php:106
+msgid "3 months"
+msgstr ""
+
+#: includes/class-services.php:46
+msgid "Shows and measures personalised ads."
+msgstr ""
+
+#: includes/class-services.php:46
+#: includes/class-services.php:81
+#: includes/class-services.php:98
+msgid "13 months"
+msgstr ""
+
+#: includes/class-services.php:62
+msgid "Measures and targets ads on Meta."
+msgstr ""
+
+#: includes/class-services.php:63
+msgid "Stores the last ad click."
+msgstr ""
+
+#: includes/class-services.php:71
+msgid "Keeps the Clarity user ID."
+msgstr ""
+
+#: includes/class-services.php:71
+#: includes/class-services.php:89
+#: includes/class-services.php:107
+#: includes/class-services.php:115
+msgid "1 year"
+msgstr ""
+
+#: includes/class-services.php:72
+msgid "Joins page views into one session recording."
+msgstr ""
+
+#: includes/class-services.php:72
+#: includes/class-services.php:80
+msgid "1 day"
+msgstr ""
+
+#: includes/class-services.php:89
+msgid "Keeps the Hotjar user ID."
+msgstr ""
+
+#: includes/class-services.php:89
+#: includes/class-services.php:90
+msgid "EU (Ireland)"
+msgstr ""
+
+#: includes/class-services.php:90
+msgid "Keeps the current session."
+msgstr ""
+
+#: includes/class-services.php:90
+msgid "30 minutes"
+msgstr ""
+
+#: includes/class-services.php:98
+msgid "Measures and targets ads on TikTok."
+msgstr ""
+
+#: includes/class-services.php:98
+msgid "USA / Singapore"
+msgstr ""
+
+#: includes/class-services.php:106
+msgid "Matches visitors for ad measurement."
+msgstr ""
+
+#: includes/class-services.php:107
+msgid "Identifies the browser."
+msgstr ""
+
+#: includes/class-services.php:115
+msgid "Russia"
+msgstr ""
+
+#: includes/class-services.php:123
+msgid "Estimates bandwidth and remembers player settings."
+msgstr ""
+
+#: includes/class-services.php:123
+#: includes/class-services.php:140
+msgid "6 months"
+msgstr ""
+
+#: includes/class-services.php:131
+msgid "Remembers player settings and counts plays."
+msgstr ""
+
+#: includes/class-services.php:140
+msgid "Remembers map preferences."
+msgstr ""

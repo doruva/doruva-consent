@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Doruva Consent test page</title>
+<script>
+  window.doruvaConsentConfig = Object.assign({
+    cookiePolicyUrl: '/cerez-politikasi', privacyUrl: '/aydinlatma', logEndpoint: '/log',
+    transferNotice: true, reloadOnWithdraw: false,
+    categories: ['necessary', 'functional', 'analytics', {id: 'marketing', cookies: [{name: '_fbp', provider: 'Meta', purpose: 'Reklam ölçümü', duration: '3 ay', party: 'third', country: 'ABD'}]}]
+  }, JSON.parse(sessionStorage.getItem('dcTestCfg') || '{}'));
+</script>
+<link rel="stylesheet" href="/dist/doruva-consent.css">
+<script src="/dist/doruva-consent.js"></script>
+<!-- Fake Google tag: records the dataLayer length when it "loads". -->
+<script type="text/plain" data-consent="analytics">window.__gaRan = (window.__gaRan || 0) + 1; window.__gaAt = dataLayer.length; document.cookie = '_ga=GA1.1.123; path=/'; document.cookie = '_ga_ABC=GS1; path=/';</script>
+<script type="text/plain" data-consent="marketing">window.__adsRan = (window.__adsRan || 0) + 1; document.cookie = '_fbp=fb.1.1; path=/';</script>
+<script type="text/plain" data-consent="analytics marketing">window.__bothRan = 1;</script>
+</head>
+<body>
+<h1>Test</h1>
+<p><a href="#cerez-ayarlari" id="open-link">Çerez ayarları</a></p>
+<iframe id="yt" data-consent="marketing" data-src="about:blank#youtube.com/embed/x" width="560" height="315" title="video"></iframe>
+<div id="late"></div>
+</body>
+</html>
