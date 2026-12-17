@@ -1,4 +1,4 @@
-/*! Doruva Consent 1.0.0 | GPL-2.0-or-later | https://github.com/doruva/doruva-consent */
+/*! Doruva Consent 1.1.0 | GPL-2.0-or-later | https://github.com/doruva/doruva-consent */
 (() => {
   // src/storage.js
   var KEY = "doruva_consent";
@@ -693,7 +693,7 @@
   }
 
   // src/index.js
-  var VERSION = true ? "1.0.0" : "dev";
+  var VERSION = true ? "1.1.0" : "dev";
   var DEFAULT_CATEGORIES = ["necessary", "functional", "analytics", "marketing"];
   function normaliseCategories(list) {
     const src = Array.isArray(list) && list.length ? list : DEFAULT_CATEGORIES;
@@ -722,6 +722,7 @@
       reloadOnWithdraw: true,
       logEndpoint: null,
       autoShow: true,
+      cssUrl: null,
       onChange: null
     }, input || {});
     c.google = Object.assign({ enabled: true, mode: "basic", waitForUpdate: 500, regions: null, adsDataRedaction: true, urlPassthrough: false }, input && input.google || {});
@@ -825,6 +826,13 @@
     };
     const ui = createUI(cfg, t, actions);
     const blocker = createBlocker(granted, t, () => ui.openModal(), ui.categoryLabel);
+    if (cfg.cssUrl && /^(https?:\/\/|\/)/i.test(cfg.cssUrl) && !document.querySelector("link[data-doruva-consent-css]")) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = cfg.cssUrl;
+      link.setAttribute("data-doruva-consent-css", "");
+      (document.head || document.documentElement).appendChild(link);
+    }
     sendDefaults(cfg);
     const saved = load(cfg.cookieName, cfg.revision);
     const ageOk = saved && saved.t && Date.now() / 1e3 - saved.t < cfg.expiresDays * 86400;

@@ -172,6 +172,10 @@ def main():
         ev("document.body.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', bubbles: true})); true")
         check('centre banner keeps focus inside', ev("document.querySelector('.dc-banner').contains(document.activeElement)"))
 
+        print('== Stylesheet option')
+        fresh({'cssUrl': '/dist/doruva-consent.min.css'})
+        check('cssUrl adds the stylesheet once', ev("document.querySelectorAll('link[data-doruva-consent-css]').length === 1"))
+
         print('== Broken stored values')
         for raw in ['%E0%A4%A', '%7B%22v%22%3A1%2C%22c%22%3Anull%7D']:
             fresh()

@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] - 2026-12-18
+
+- New `cssUrl` option loads the stylesheet, for setups that can add only one script.
+- Google Tag Manager template: [doruva/doruva-consent-gtm](https://github.com/doruva/doruva-consent-gtm).
+- Published on npm: `npm install doruva-consent`.
+
 ## [1.0.0] - 2026-12-17
 
 First release.

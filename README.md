@@ -207,6 +207,7 @@ Add the snippet to the top of the `<head>` of your base layout (`resources/views
 | `logEndpoint` | `null` | URL that receives each decision as JSON. |
 | `texts` | `null` | Override any text: `{ tr: { acceptAll: 'Kabul ediyorum' } }`. |
 | `cookieName`, `cookieDomain` | `doruva_consent` | Share consent across subdomains with `cookieDomain: '.example.com'`. |
+| `cssUrl` | `null` | Load the stylesheet from this URL (for setups that can add only one script, such as the GTM template). |
 | `manual` | `false` | Do not start automatically; call `DoruvaConsent.init(config)`. |
 
 Theme with CSS variables:
@@ -259,7 +260,7 @@ The [WordPress plugin](https://github.com/doruva/doruva-consent/releases/latest)
 ```bash
 npm install
 npm run build      # dist/ and the WordPress plugin assets
-npm test           # build + 59 end-to-end checks in headless Chrome (Python 3 and Chrome required)
+npm test           # build + 60 end-to-end checks in headless Chrome (Python 3 and Chrome required)
 python tools/shots.py
 ```
 

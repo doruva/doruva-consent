@@ -36,6 +36,7 @@ export function resolveConfig(input) {
     reloadOnWithdraw: true,
     logEndpoint: null,
     autoShow: true,
+    cssUrl: null,
     onChange: null,
   }, input || {});
   c.google = Object.assign({ enabled: true, mode: 'basic', waitForUpdate: 500, regions: null, adsDataRedaction: true, urlPassthrough: false }, (input && input.google) || {});
@@ -136,6 +137,15 @@ export function createConsent(input) {
 
   const ui = createUI(cfg, t, actions);
   const blocker = createBlocker(granted, t, () => ui.openModal(), ui.categoryLabel);
+
+  // Optional stylesheet, for setups that can only load one script (Google Tag Manager template).
+  if (cfg.cssUrl && /^(https?:\/\/|\/)/i.test(cfg.cssUrl) && !document.querySelector('link[data-doruva-consent-css]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = cfg.cssUrl;
+    link.setAttribute('data-doruva-consent-css', '');
+    (document.head || document.documentElement).appendChild(link);
+  }
 
   // 1. Signals before any tag runs.
   sendDefaults(cfg);

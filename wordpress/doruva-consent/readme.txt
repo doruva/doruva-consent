@@ -4,7 +4,7 @@ Tags: cookie consent, kvkk, gdpr, consent mode, cookie banner
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,9 @@ This plugin does not connect to any external service. It only changes how the th
 5. Consent records.
 
 == Changelog ==
+
+= 1.1.0 =
+* Consent library 1.1.0 (adds the cssUrl option used by the Google Tag Manager template).
 
 = 1.0.0 =
 * First release.
