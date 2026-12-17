@@ -1,11 +1,11 @@
-<p align="center"><img src="docs/img/banner-tr-light.png" alt="Doruva Consent cookie banner" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/doruva/doruva-consent/main/docs/img/banner-tr-light.png" alt="Doruva Consent cookie banner" width="100%"></p>
 
 <h1 align="center">Doruva Consent</h1>
 
 <p align="center"><b>Free, dependency-free cookie consent for KVKK and GDPR, with Google Consent Mode v2.</b><br>
 One small script for any website, plus a WordPress plugin. No external requests, no tracking, no Pro version.</p>
 
-<p align="center"><a href="https://github.com/doruva/doruva-consent/releases/latest"><b>Download</b></a> · <a href="#quick-start">Quick start</a> · <a href="#integrations">Integrations</a> · <a href="#wordpress">WordPress</a> · <a href="docs/REQUIREMENTS.md">Requirements and sources</a> · Made by <a href="https://doruva.com">Doruva</a></p>
+<p align="center"><a href="https://github.com/doruva/doruva-consent/releases/latest"><b>Download</b></a> · <a href="#quick-start">Quick start</a> · <a href="#integrations">Integrations</a> · <a href="#wordpress">WordPress</a> · <a href="https://github.com/doruva/doruva-consent/blob/main/docs/REQUIREMENTS.md">Requirements and sources</a> · Made by <a href="https://doruva.com">Doruva</a></p>
 
 ## Why
 
@@ -23,7 +23,7 @@ Most banners still load Google Analytics before anyone clicks, hide "Reject" beh
 | **Accessible** | Dialog roles, focus management and trap, keyboard, 44px targets, reduced motion, light and dark. |
 | **Small** | About 25 KB of JavaScript (9 KB gzipped) and 7 KB of CSS (2 KB gzipped), no dependencies. |
 
-<p align="center"><img src="docs/img/modal-tr-light.png" alt="Settings dialog" width="49%"> <img src="docs/img/placeholder-tr.png" alt="Blocked YouTube video with a click-to-load placeholder" width="49%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/doruva/doruva-consent/main/docs/img/modal-tr-light.png" alt="Settings dialog" width="49%"> <img src="https://raw.githubusercontent.com/doruva/doruva-consent/main/docs/img/placeholder-tr.png" alt="Blocked YouTube video with a click-to-load placeholder" width="49%"></p>
 
 ## Quick start
 
@@ -153,11 +153,13 @@ export function Analytics() {
 
 ### React, Vue, Svelte (as a module)
 
-The ES module build is in `dist/doruva-consent.esm.js`:
+```bash
+npm install doruva-consent
+```
 
 ```js
-import { createConsent } from './doruva-consent.esm.js';
-import './doruva-consent.css';
+import { createConsent } from 'doruva-consent';
+import 'doruva-consent/css';
 
 export const consent = createConsent({ cookiePolicyUrl: '/cookies', lang: 'en' });
 consent.on('consent', ({ choices }) => { /* load or unload features */ });
