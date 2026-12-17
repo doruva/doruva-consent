@@ -6,7 +6,13 @@ function readCookie(name) {
   const parts = document.cookie ? document.cookie.split("; ") : [];
   for (const part of parts) {
     const i = part.indexOf("=");
-    if (part.slice(0, i) === name) return decodeURIComponent(part.slice(i + 1));
+    if (part.slice(0, i) === name) {
+      try {
+        return decodeURIComponent(part.slice(i + 1));
+      } catch (e) {
+        return null;
+      }
+    }
   }
   return null;
 }
@@ -19,9 +25,12 @@ function writeCookie(name, value, days, domain) {
 }
 function deleteCookie(name, domain) {
   const host = location.hostname;
-  const domains = [void 0, domain, host, "." + host];
+  const domains = [void 0, domain];
   const bits = host.split(".");
-  if (bits.length > 2) domains.push("." + bits.slice(-2).join("."));
+  for (let i = 0; i <= bits.length - 2; i++) {
+    const d = bits.slice(i).join(".");
+    domains.push(d, "." + d);
+  }
   for (const d of domains) {
     document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + (d ? "; domain=" + d : "");
   }
@@ -39,7 +48,7 @@ function load(cookieName, revision) {
   if (!raw) return null;
   try {
     const rec = JSON.parse(raw);
-    if (!rec || typeof rec !== "object" || typeof rec.c !== "object") return null;
+    if (!rec || typeof rec !== "object" || !rec.c || typeof rec.c !== "object") return null;
     if (revision != null && rec.v !== revision) return null;
     return rec;
   } catch (e) {
@@ -98,9 +107,10 @@ var TEXTS = {
     partyFirst: "Birinci taraf",
     partyThird: "\xDC\xE7\xFCnc\xFC taraf",
     placeholderTitle: "{service} i\xE7eri\u011Fi",
-    placeholderText: "Bu i\xE7erik {service} taraf\u0131ndan sunulur ve {category} \xE7erezleri kullan\u0131r. G\xF6r\xFCnt\xFClemek i\xE7in izin verin.",
-    placeholderButton: "\u0130zin ver ve g\xF6ster",
-    gpcNote: "Taray\u0131c\u0131n\u0131z Global Privacy Control sinyali g\xF6nderiyor; pazarlama \xE7erezleri bu nedenle kapal\u0131 ba\u015Flar.",
+    placeholderText: "Bu i\xE7erik {service} taraf\u0131ndan sunulur; y\xFCklendi\u011Finde {service} \xE7erez yerle\u015Ftirebilir ve verileriniz bu sa\u011Flay\u0131c\u0131ya aktar\u0131l\u0131r ({category}).",
+    placeholderButton: "Bu i\xE7eri\u011Fi g\xF6ster",
+    placeholderSettings: "\xC7erez ayarlar\u0131",
+    gpcNote: "Taray\u0131c\u0131n\u0131z Global Privacy Control (GPC) sinyali g\xF6nderiyor. Pazarlama \xE7erezleri siz a\xE7mad\u0131k\xE7a kapal\u0131 kal\u0131r.",
     cat_necessary: "Zorunlu",
     cat_necessary_desc: "Sitenin g\xFCvenli ve do\u011Fru \xE7al\u0131\u015Fmas\u0131 i\xE7in gereklidir: oturum, g\xFCvenlik, y\xFCk dengeleme ve \xE7erez tercihinizin kendisi.",
     cat_functional: "\u0130\u015Flevsel",
@@ -137,9 +147,10 @@ var TEXTS = {
     partyFirst: "First party",
     partyThird: "Third party",
     placeholderTitle: "{service} content",
-    placeholderText: "This content is provided by {service} and uses {category} cookies. Allow them to view it.",
-    placeholderButton: "Allow and show",
-    gpcNote: "Your browser sends a Global Privacy Control signal, so marketing cookies start switched off.",
+    placeholderText: "This content is provided by {service}. Loading it lets {service} set cookies and receive your data ({category}).",
+    placeholderButton: "Show this content",
+    placeholderSettings: "Cookie settings",
+    gpcNote: "Your browser sends a Global Privacy Control (GPC) signal. Marketing cookies stay off unless you switch them on.",
     cat_necessary: "Necessary",
     cat_necessary_desc: "Required for the site to work securely: session, security, load balancing and your cookie choice itself.",
     cat_functional: "Functional",
@@ -162,6 +173,8 @@ function translator(lang, overrides) {
 
 // src/blocker.js
 var SELECTOR = "[data-consent]";
+var DONE = "data-consent-done";
+var QUEUED = "data-consent-queued";
 function needs(el2) {
   return (el2.getAttribute("data-consent") || "").split(/[\s,]+/).filter(Boolean);
 }
@@ -171,23 +184,33 @@ function allowed(el2, granted) {
 }
 function activateScript(old) {
   return new Promise((resolve) => {
+    if (!old.isConnected || old.hasAttribute(DONE)) {
+      resolve();
+      return;
+    }
     const s = document.createElement("script");
     for (const a of Array.from(old.attributes)) {
-      if (a.name === "type" || a.name === "data-consent" || a.name === "data-type") continue;
+      if (a.name === "type" || a.name === "data-consent" || a.name === "data-type" || a.name === QUEUED || a.name === "nonce") continue;
       s.setAttribute(a.name, a.value);
     }
+    if (old.nonce) s.nonce = old.nonce;
     const type = old.getAttribute("data-type");
     if (type) s.type = type;
-    if (old.src || old.getAttribute("src")) {
+    const external = !!old.getAttribute("src");
+    if (external) {
       if (!old.hasAttribute("async")) s.async = false;
       s.onload = s.onerror = () => resolve();
     } else {
       s.text = old.text;
     }
-    old.setAttribute("data-consent-done", "1");
+    old.setAttribute(DONE, "1");
     old.parentNode.replaceChild(s, old);
-    if (!s.src) resolve();
+    if (!external) resolve();
   });
+}
+function hide(el2) {
+  el2.hidden = true;
+  el2.style.setProperty("display", "none", "important");
 }
 function activateElement(el2) {
   for (const attr of ["src", "srcset", "href", "poster"]) {
@@ -197,7 +220,7 @@ function activateElement(el2) {
       el2.removeAttribute("data-" + attr);
     }
   }
-  el2.setAttribute("data-consent-done", "1");
+  el2.setAttribute(DONE, "1");
   const ph = el2.previousElementSibling;
   if (ph && ph.hasAttribute("data-consent-placeholder")) ph.remove();
   el2.hidden = false;
@@ -220,8 +243,11 @@ function serviceName(el2) {
     return "";
   }
 }
-function placeholder(el2, t, onAllow, categoryLabel) {
-  if (el2.previousElementSibling && el2.previousElementSibling.hasAttribute("data-consent-placeholder")) return;
+function placeholder(el2, t, openSettings, categoryLabel) {
+  if (el2.previousElementSibling && el2.previousElementSibling.hasAttribute("data-consent-placeholder")) {
+    hide(el2);
+    return;
+  }
   const service = serviceName(el2);
   const box = document.createElement("div");
   box.className = "dc-placeholder";
@@ -241,31 +267,44 @@ function placeholder(el2, t, onAllow, categoryLabel) {
   }).join(", ");
   const title = document.createElement("p");
   title.className = "dc-placeholder__title";
-  title.textContent = t("placeholderTitle").replace("{service}", service);
+  title.textContent = t("placeholderTitle").split("{service}").join(service);
   const text = document.createElement("p");
   text.className = "dc-placeholder__text";
-  text.textContent = t("placeholderText").replace("{service}", service).replace("{category}", cats);
+  text.textContent = t("placeholderText").split("{service}").join(service).split("{category}").join(cats);
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "dc-btn dc-btn--primary";
+  btn.setAttribute("data-dc-action", "load-once");
   btn.textContent = t("placeholderButton");
-  btn.addEventListener("click", () => onAllow(needs(el2)));
-  box.append(title, text, btn);
+  btn.addEventListener("click", () => activateElement(el2));
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "dc-placeholder__link";
+  more.setAttribute("data-dc-action", "placeholder-settings");
+  more.textContent = t("placeholderSettings");
+  more.addEventListener("click", () => openSettings());
+  box.append(title, text, btn, more);
   el2.parentNode.insertBefore(box, el2);
-  el2.hidden = true;
+  hide(el2);
 }
-function createBlocker(getGranted, t, onAllowCategories, categoryLabel) {
+function createBlocker(getGranted, t, openSettings, categoryLabel) {
   let chain = Promise.resolve();
   function scan(root) {
     const granted = getGranted();
-    const nodes = (root || document).querySelectorAll(SELECTOR + ":not([data-consent-done])");
-    for (const el2 of Array.from(nodes)) {
+    const base = root && root.querySelectorAll ? root : document;
+    const nodes = Array.from(base.querySelectorAll(SELECTOR + ":not([" + DONE + "]):not([" + QUEUED + "])"));
+    if (base !== document && base.matches && base.matches(SELECTOR + ":not([" + DONE + "]):not([" + QUEUED + "])")) nodes.unshift(base);
+    for (const el2 of nodes) {
       if (el2.tagName === "SCRIPT") {
-        if (allowed(el2, granted)) chain = chain.then(() => activateScript(el2));
+        if (allowed(el2, granted)) {
+          el2.setAttribute(QUEUED, "1");
+          chain = chain.then(() => activateScript(el2)).catch(() => {
+          });
+        }
       } else if (allowed(el2, granted)) {
         activateElement(el2);
       } else if (el2.tagName === "IFRAME" || el2.hasAttribute("data-consent-placeholder-show")) {
-        placeholder(el2, t, onAllowCategories, categoryLabel);
+        placeholder(el2, t, openSettings, categoryLabel);
       }
     }
     return chain;
@@ -274,15 +313,16 @@ function createBlocker(getGranted, t, onAllowCategories, categoryLabel) {
   function watch() {
     if (observer || !window.MutationObserver) return;
     observer = new MutationObserver((records) => {
+      const roots = /* @__PURE__ */ new Set();
       for (const r of records) {
         for (const n of Array.from(r.addedNodes)) {
-          if (n.nodeType !== 1) continue;
-          if (n.matches && n.matches(SELECTOR) || n.querySelector && n.querySelector(SELECTOR)) {
-            scan(n.parentNode || document);
-            return;
-          }
+          if (n.nodeType !== 1 || n.hasAttribute("data-consent-placeholder")) continue;
+          if (n.matches && n.matches(SELECTOR) || n.querySelector && n.querySelector(SELECTOR)) roots.add(n);
         }
       }
+      roots.forEach((n) => {
+        if (n.isConnected) scan(n);
+      });
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }
@@ -386,8 +426,46 @@ function createUI(cfg, t, actions) {
     }
     root.append(banner);
   }
+  function activeDialog() {
+    if (modal && !modal.hidden) return modal;
+    if (banner && !banner.hidden && cfg.layout === "center") return banner;
+    return null;
+  }
+  let keysBound = false;
+  function bindKeys() {
+    if (keysBound) return;
+    keysBound = true;
+    document.addEventListener("keydown", (e) => {
+      const box = activeDialog();
+      if (!box) return;
+      if (e.key === "Escape" || e.key === "Esc") {
+        if (box === modal) {
+          e.preventDefault();
+          closeModal();
+        }
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const f = Array.from(box.querySelectorAll(FOCUSABLE)).filter((x) => x.offsetParent !== null || x === document.activeElement);
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      const inside = box.contains(document.activeElement) && document.activeElement !== box;
+      if (!inside) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }, true);
+  }
   function showBanner() {
     mount();
+    bindKeys();
     if (!banner) buildBanner();
     banner.hidden = false;
     if (overlay) overlay.hidden = false;
@@ -460,7 +538,7 @@ function createUI(cfg, t, actions) {
     };
     modal = el(
       "div",
-      { class: "dc-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "dc-modal-title", "aria-describedby": "dc-modal-text" },
+      { class: "dc-modal", tabindex: "-1", role: "dialog", "aria-modal": "true", "aria-labelledby": "dc-modal-title", "aria-describedby": "dc-modal-text" },
       el(
         "div",
         { class: "dc-modal__head" },
@@ -498,25 +576,6 @@ function createUI(cfg, t, actions) {
         } })
       ))
     );
-    modal.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeModal();
-        return;
-      }
-      if (e.key !== "Tab") return;
-      const f = Array.from(modal.querySelectorAll(FOCUSABLE)).filter((x) => x.offsetParent !== null || x === document.activeElement);
-      if (!f.length) return;
-      const first = f[0];
-      const last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
     if (!overlay) {
       overlay = el("div", { class: "dc-overlay", hidden: true });
       root.append(overlay);
@@ -528,6 +587,7 @@ function createUI(cfg, t, actions) {
   }
   function openModal() {
     mount();
+    bindKeys();
     lastFocus = document.activeElement;
     if (modal) modal.remove();
     buildModal();
@@ -609,6 +669,18 @@ function sendUpdate(cfg, c, previous) {
     window.uetq = window.uetq || [];
     window.uetq.push("consent", "update", { ad_storage: G(c.marketing) });
   }
+  sendVendorUpdate(cfg, c, previous);
+  if (typeof window.wp_set_consent === "function") {
+    const map = { functional: c.functional, preferences: c.functional, statistics: c.analytics, "statistics-anonymous": c.analytics, marketing: c.marketing };
+    for (const [cat, on] of Object.entries(map)) window.wp_set_consent(cat, on ? "allow" : "deny");
+  }
+}
+var KNOWN_COOKIES = {
+  analytics: ["_ga", /^_ga_/, "_gid", /^_gat/, "_clck", "_clsk", /^_hj/, "_pk_id", "_pk_ses", /^_pk_/, "ajs_anonymous_id", /^_ym/, "yandexuid", "ymex"],
+  marketing: [/^_gcl_/, "_fbp", "_fbc", "_uetsid", "_uetvid", "_ttp", /^_tt_/, "IDE", "test_cookie", /^li_/, "lidc", "bcookie", /^_rdt_/, /^_pin_/],
+  functional: []
+};
+function sendVendorUpdate(cfg, c, previous) {
   if (cfg.vendors.clarity && typeof window.clarity === "function") {
     window.clarity("consentv2", { ad_Storage: G(c.marketing), analytics_Storage: G(c.analytics) });
     if (previous && previous.analytics && !c.analytics) window.clarity("consent", false);
@@ -618,16 +690,7 @@ function sendUpdate(cfg, c, previous) {
     if (c.marketing && typeof window.ttq.grantConsent === "function") window.ttq.grantConsent();
     if (!c.marketing && typeof window.ttq.revokeConsent === "function") window.ttq.revokeConsent();
   }
-  if (typeof window.wp_set_consent === "function") {
-    const map = { functional: c.functional, preferences: c.functional, statistics: c.analytics, "statistics-anonymous": c.analytics, marketing: c.marketing };
-    for (const [cat, on] of Object.entries(map)) window.wp_set_consent(cat, on ? "allow" : "deny");
-  }
 }
-var KNOWN_COOKIES = {
-  analytics: ["_ga", /^_ga_/, "_gid", /^_gat/, "_clck", "_clsk", /^_hj/, "_pk_id", "_pk_ses", /^_pk_/, "ajs_anonymous_id"],
-  marketing: [/^_gcl_/, "_fbp", "_fbc", "_uetsid", "_uetvid", "_ttp", /^_tt_/, "IDE", "test_cookie", /^li_/, "lidc", "bcookie", /^_rdt_/, /^_pin_/],
-  functional: []
-};
 
 // src/index.js
 var VERSION = true ? "1.0.0" : "dev";
@@ -674,6 +737,10 @@ function onReady(fn) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fn, { once: true });
   else fn();
 }
+function toPattern(name) {
+  if (typeof name !== "string" || name.indexOf("*") === -1) return name;
+  return new RegExp("^" + name.split("*").map((x) => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join(".*") + "$");
+}
 function matches(name, pattern) {
   return typeof pattern === "string" ? name === pattern : pattern.test(name);
 }
@@ -698,13 +765,20 @@ function createConsent(input) {
     } catch (e) {
     }
   }
-  function deleteWithdrawnCookies(withdrawn) {
+  function deleteDeniedCookies(choices) {
     const names = document.cookie ? document.cookie.split("; ").map((p) => p.slice(0, p.indexOf("="))) : [];
-    for (const cat of withdrawn) {
+    if (!names.length) return 0;
+    let n = 0;
+    for (const cat of optional) {
+      if (choices[cat]) continue;
       const conf = cfg.categories.find((c) => c.id === cat) || {};
-      const patterns = (KNOWN_COOKIES[cat] || []).concat((conf.cookies || []).map((x) => x.pattern ? new RegExp(x.pattern) : x.name).filter(Boolean));
-      for (const n of names) if (patterns.some((p) => matches(n, p))) deleteCookie(n, cfg.cookieDomain);
+      const patterns = (KNOWN_COOKIES[cat] || []).concat((conf.cookies || []).map((x) => x.pattern ? new RegExp(x.pattern) : toPattern(x.name)).filter(Boolean));
+      for (const name of names) if (patterns.some((p) => matches(name, p))) {
+        deleteCookie(name, cfg.cookieDomain);
+        n++;
+      }
     }
+    return n;
   }
   function log(rec) {
     if (!cfg.logEndpoint) return;
@@ -729,9 +803,9 @@ function createConsent(input) {
     log(record);
     ui.hideBanner();
     ui.showReopen();
-    blocker.scan();
+    blocker.scan().then(() => sendVendorUpdate(cfg, next, prev));
     const withdrawn = prev ? optional.filter((id) => prev[id] && !next[id]) : [];
-    if (withdrawn.length) deleteWithdrawnCookies(withdrawn);
+    deleteDeniedCookies(next);
     const detail = { choices: granted(), method: record.m, id: record.id, revision: cfg.revision, withdrawn };
     emit("consent", detail);
     if (typeof cfg.onChange === "function") {
@@ -750,11 +824,7 @@ function createConsent(input) {
     save: (choices, m) => decide(choices, "custom_" + (m || "api"))
   };
   const ui = createUI(cfg, t, actions);
-  const blocker = createBlocker(granted, t, (cats) => {
-    const next = Object.assign({}, state || empty());
-    for (const c of cats) if (optional.includes(c)) next[c] = true;
-    decide(next, "placeholder");
-  }, ui.categoryLabel);
+  const blocker = createBlocker(granted, t, () => ui.openModal(), ui.categoryLabel);
   sendDefaults(cfg);
   const saved = load(cfg.cookieName, cfg.revision);
   const ageOk = saved && saved.t && Date.now() / 1e3 - saved.t < cfg.expiresDays * 86400;
@@ -764,7 +834,9 @@ function createConsent(input) {
     sendUpdate(cfg, state, null);
   }
   onReady(() => {
-    blocker.scan();
+    blocker.scan().then(() => {
+      if (state) sendVendorUpdate(cfg, state, null);
+    });
     blocker.watch();
     if (state) ui.showReopen();
     else if (cfg.autoShow) ui.showBanner();
@@ -789,9 +861,13 @@ function createConsent(input) {
     show: () => ui.openModal(),
     showBanner: () => ui.showBanner(),
     reset: () => {
+      const prev = state;
       clear(cfg.cookieName, cfg.cookieDomain);
       state = null;
       record = null;
+      sendUpdate(cfg, empty(), prev);
+      deleteDeniedCookies(empty());
+      emit("reset", {});
       ui.showBanner();
     },
     on: (type, fn) => {

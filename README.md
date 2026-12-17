@@ -21,7 +21,7 @@ Most banners still load Google Analytics before anyone clicks, hide "Reject" beh
 | **Withdraw any time** | Floating button or any `#cookie-settings` link; withdrawal deletes the category's cookies and reloads. |
 | **Proof** | Consent ID, time, choices, policy revision; optional log endpoint (built into the WordPress plugin). |
 | **Accessible** | Dialog roles, focus management and trap, keyboard, 44px targets, reduced motion, light and dark. |
-| **Small** | About 24 KB of JavaScript (9 KB gzipped) and 6.5 KB of CSS (2 KB gzipped), no dependencies. |
+| **Small** | About 25 KB of JavaScript (9 KB gzipped) and 7 KB of CSS (2 KB gzipped), no dependencies. |
 
 <p align="center"><img src="docs/img/modal-tr-light.png" alt="Settings dialog" width="49%"> <img src="docs/img/placeholder-tr.png" alt="Blocked YouTube video with a click-to-load placeholder" width="49%"></p>
 
@@ -57,7 +57,7 @@ Most banners still load Google Analytics before anyone clicks, hide "Reject" beh
 <!-- Meta Pixel: waits for "marketing" -->
 <script type="text/plain" data-consent="marketing">/* Meta Pixel base code */</script>
 
-<!-- YouTube: shows "Allow and show" until "marketing" is allowed -->
+<!-- YouTube: placeholder until "marketing" is allowed; "Show this content" loads just this video -->
 <iframe data-consent="marketing" data-src="https://www.youtube-nocookie.com/embed/VIDEO_ID" width="560" height="315" title="Video"></iframe>
 
 <!-- Footer link that reopens the settings -->
@@ -70,7 +70,7 @@ That is all. The banner appears in Turkish or English depending on `<html lang>`
 
 - `type="text/plain"` keeps the browser from running a script. When its category is granted the script is recreated as a real `<script>` with all attributes, in document order. Use `data-type="module"` for ES modules.
 - `data-consent="analytics marketing"` needs both categories.
-- Any element with `data-src`, `data-srcset`, `data-href` or `data-poster` (iframe, img, video, link) gets the real attribute after consent. Iframes show a placeholder; add `data-consent-placeholder-show` to show one for other elements, and `data-consent-service="Vimeo"` to name the service.
+- Any element with `data-src`, `data-srcset`, `data-href` or `data-poster` (iframe, img, video, link) gets the real attribute after consent. Iframes show a placeholder with **Show this content** (loads only that embed for this page view, no consent is stored) and **Cookie settings**. Add `data-consent-placeholder-show` to show one for other elements, and `data-consent-service="Vimeo"` to name the service.
 - Elements added later (page builders, single-page apps) are handled automatically.
 
 ## Google Consent Mode v2
@@ -89,6 +89,7 @@ gtag('set', 'ads_data_redaction', true);
 and `gtag('consent', 'update', …)` after every choice and on every later page. Mapping: **analytics** → `analytics_storage`; **marketing** → `ad_storage`, `ad_user_data`, `ad_personalization`; **functional** → `functionality_storage`, `personalization_storage`.
 
 - **Basic mode (recommended for KVKK):** keep Google tags behind `data-consent` as above. Google receives nothing before consent.
+- **Google Tag Manager** is blocked until analytics consent by default in the WordPress plugin. Turn that off only if every tag in the container has consent settings.
 - **Advanced mode:** load Google tags normally (without `data-consent`). They start denied and send cookieless pings that Google uses for conversion modelling. These requests reach Google's servers abroad before consent; choose this only if your legal assessment allows it.
 
 Check it with [Tag Assistant](https://tagassistant.google.com): the first *Consent* event must show all four v2 signals as *denied* in the "On-page Default" column.
@@ -239,8 +240,9 @@ Store it with the time and a shortened IP address, keep it for a fixed period an
 
 The [WordPress plugin](https://github.com/doruva/doruva-consent/releases/latest) (`doruva-consent-wordpress-*.zip`) wraps the library and adds:
 
-- **Automatic blocking** of Google Analytics, Google Ads, Google Tag Manager (optional), Meta Pixel, Microsoft Clarity and UET, Hotjar, TikTok, LinkedIn, Yandex Metrica, YouTube, Vimeo and Google Maps found in the page output, with a **site scan** that selects them.
-- **Consent records** with a shortened IP, CSV export and automatic deletion.
+- **Automatic blocking** of Google Analytics, Google Ads, Google Tag Manager, Meta Pixel, Microsoft Clarity and UET, Hotjar, TikTok, LinkedIn, Yandex Metrica, YouTube, Vimeo and Google Maps found in the page output, with a **site scan** that selects them.
+- **Consent records** with a shortened IP, CSV export and automatic deletion. Behind Cloudflare or another proxy, return the visitor address with the `doruva_consent_client_ip` filter.
+- **Delay and lazy-load plugins** (WP Rocket, LiteSpeed Cache, Flying Scripts, lazy iframes) are recognised, so delayed tags stay blocked too.
 - A **cookie policy page generator** with a live cookie table and legal bases.
 - **WP Consent API** and **Google Site Kit** support, Turkish translation, Plugin Check clean.
 
@@ -255,7 +257,7 @@ The [WordPress plugin](https://github.com/doruva/doruva-consent/releases/latest)
 ```bash
 npm install
 npm run build      # dist/ and the WordPress plugin assets
-npm test           # build + 47 end-to-end checks in headless Chrome (Python 3 and Chrome required)
+npm test           # build + 59 end-to-end checks in headless Chrome (Python 3 and Chrome required)
 python tools/shots.py
 ```
 

@@ -30,7 +30,8 @@ class Services {
 				'label'    => 'Google Analytics',
 				'category' => 'analytics',
 				'google'   => true,
-				'scripts'  => array( 'googletagmanager.com/gtag/js?id=G-', 'google-analytics.com/analytics.js', "gtag('config', 'G-", 'gtag("config", "G-', "gtag('config','G-" ),
+				// G- is a GA4 stream, GT- a Google tag (used by Site Kit and newer setups).
+				'scripts'  => array( 'gtag/js?id=G-', 'gtag/js?id=GT-', 'google-analytics.com/analytics.js', "'config', 'G-", "'config','G-", '"config", "G-', '"config","G-', "'config', 'GT-", "'config','GT-", '"config", "GT-', '"config","GT-' ),
 				'cookies'  => array(
 					array( '_ga', 'Google', __( 'Distinguishes visitors for statistics.', 'doruva-consent' ), __( '2 years', 'doruva-consent' ), 'third', __( 'USA', 'doruva-consent' ) ),
 					array( '_ga_*', 'Google', __( 'Keeps the session state for statistics.', 'doruva-consent' ), __( '2 years', 'doruva-consent' ), 'third', __( 'USA', 'doruva-consent' ) ),
@@ -40,7 +41,7 @@ class Services {
 				'label'    => 'Google Ads',
 				'category' => 'marketing',
 				'google'   => true,
-				'scripts'  => array( 'googletagmanager.com/gtag/js?id=AW-', "gtag('config', 'AW-", 'gtag("config", "AW-', 'googleadservices.com', 'googlesyndication.com/pagead/conversion' ),
+				'scripts'  => array( 'gtag/js?id=AW-', 'gtag/js?id=DC-', "'config', 'AW-", "'config','AW-", '"config", "AW-', '"config","AW-', "'config', 'DC-", "'config','DC-", 'googleadservices.com', 'googlesyndication.com/pagead/conversion' ),
 				'cookies'  => array(
 					array( '_gcl_au', 'Google', __( 'Measures ad conversions.', 'doruva-consent' ), __( '3 months', 'doruva-consent' ), 'third', __( 'USA', 'doruva-consent' ) ),
 					array( 'IDE', 'Google (doubleclick.net)', __( 'Shows and measures personalised ads.', 'doruva-consent' ), __( '13 months', 'doruva-consent' ), 'third', __( 'USA', 'doruva-consent' ) ),

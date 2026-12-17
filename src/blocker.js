@@ -8,12 +8,15 @@
  *
  * Embeds:   <iframe data-consent="marketing" data-src="https://www.youtube.com/embed/..."></iframe>
  *           (any element with data-src / data-srcset / data-href works: img, video, link).
- *           Until consent the frame shows a placeholder with an "Allow and show" button.
+ *           Until consent the frame shows a placeholder. "Show this content" loads only
+ *           that one embed (no consent is stored); "Cookie settings" opens the dialog.
  *
  * Several categories: data-consent="analytics marketing" needs all of them.
  */
 
 const SELECTOR = '[data-consent]';
+const DONE = 'data-consent-done';
+const QUEUED = 'data-consent-queued';
 
 function needs(el) {
   return (el.getAttribute('data-consent') || '').split(/[\s,]+/).filter(Boolean);
@@ -26,24 +29,34 @@ function allowed(el, granted) {
 
 function activateScript(old) {
   return new Promise((resolve) => {
+    if (!old.isConnected || old.hasAttribute(DONE)) { resolve(); return; }
     const s = document.createElement('script');
     for (const a of Array.from(old.attributes)) {
-      if (a.name === 'type' || a.name === 'data-consent' || a.name === 'data-type') continue;
+      if (a.name === 'type' || a.name === 'data-consent' || a.name === 'data-type' || a.name === QUEUED || a.name === 'nonce') continue;
       s.setAttribute(a.name, a.value);
     }
+    // Browsers hide the nonce attribute; copy the property so a strict CSP still allows the script.
+    if (old.nonce) s.nonce = old.nonce;
     const type = old.getAttribute('data-type');
     if (type) s.type = type;
-    if (old.src || old.getAttribute('src')) {
+    const external = !!old.getAttribute('src');
+    if (external) {
       // Keep execution order for dependent scripts unless the author chose async.
       if (!old.hasAttribute('async')) s.async = false;
       s.onload = s.onerror = () => resolve();
     } else {
       s.text = old.text;
     }
-    old.setAttribute('data-consent-done', '1');
+    old.setAttribute(DONE, '1');
     old.parentNode.replaceChild(s, old);
-    if (!s.src) resolve();
+    if (!external) resolve();
   });
+}
+
+function hide(el) {
+  el.hidden = true;
+  // Themes often force iframe { display: block }; hidden alone would not win.
+  el.style.setProperty('display', 'none', 'important');
 }
 
 function activateElement(el) {
@@ -54,7 +67,7 @@ function activateElement(el) {
       el.removeAttribute('data-' + attr);
     }
   }
-  el.setAttribute('data-consent-done', '1');
+  el.setAttribute(DONE, '1');
   const ph = el.previousElementSibling;
   if (ph && ph.hasAttribute('data-consent-placeholder')) ph.remove();
   el.hidden = false;
@@ -75,8 +88,8 @@ function serviceName(el) {
   try { return new URL(src, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
 }
 
-function placeholder(el, t, onAllow, categoryLabel) {
-  if (el.previousElementSibling && el.previousElementSibling.hasAttribute('data-consent-placeholder')) return;
+function placeholder(el, t, openSettings, categoryLabel) {
+  if (el.previousElementSibling && el.previousElementSibling.hasAttribute('data-consent-placeholder')) { hide(el); return; }
   const service = serviceName(el);
   const box = document.createElement('div');
   box.className = 'dc-placeholder';
@@ -89,33 +102,47 @@ function placeholder(el, t, onAllow, categoryLabel) {
   const cats = needs(el).map((c) => { const l = categoryLabel(c); try { return l.toLocaleLowerCase(lang); } catch (e) { return l.toLowerCase(); } }).join(', ');
   const title = document.createElement('p');
   title.className = 'dc-placeholder__title';
-  title.textContent = t('placeholderTitle').replace('{service}', service);
+  title.textContent = t('placeholderTitle').split('{service}').join(service);
   const text = document.createElement('p');
   text.className = 'dc-placeholder__text';
-  text.textContent = t('placeholderText').replace('{service}', service).replace('{category}', cats);
+  text.textContent = t('placeholderText').split('{service}').join(service).split('{category}').join(cats);
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'dc-btn dc-btn--primary';
+  btn.setAttribute('data-dc-action', 'load-once');
   btn.textContent = t('placeholderButton');
-  btn.addEventListener('click', () => onAllow(needs(el)));
-  box.append(title, text, btn);
+  // Loads only this embed for this page view: a specific, informed choice for this content.
+  btn.addEventListener('click', () => activateElement(el));
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'dc-placeholder__link';
+  more.setAttribute('data-dc-action', 'placeholder-settings');
+  more.textContent = t('placeholderSettings');
+  more.addEventListener('click', () => openSettings());
+  box.append(title, text, btn, more);
   el.parentNode.insertBefore(box, el);
-  el.hidden = true;
+  hide(el);
 }
 
-export function createBlocker(getGranted, t, onAllowCategories, categoryLabel) {
+export function createBlocker(getGranted, t, openSettings, categoryLabel) {
   let chain = Promise.resolve();
 
   function scan(root) {
     const granted = getGranted();
-    const nodes = (root || document).querySelectorAll(SELECTOR + ':not([data-consent-done])');
-    for (const el of Array.from(nodes)) {
+    const base = root && root.querySelectorAll ? root : document;
+    const nodes = Array.from(base.querySelectorAll(SELECTOR + ':not([' + DONE + ']):not([' + QUEUED + '])'));
+    if (base !== document && base.matches && base.matches(SELECTOR + ':not([' + DONE + ']):not([' + QUEUED + '])')) nodes.unshift(base);
+    for (const el of nodes) {
       if (el.tagName === 'SCRIPT') {
-        if (allowed(el, granted)) chain = chain.then(() => activateScript(el));
+        if (allowed(el, granted)) {
+          // Marked now, so a second scan before this one finishes cannot queue it again.
+          el.setAttribute(QUEUED, '1');
+          chain = chain.then(() => activateScript(el)).catch(() => {});
+        }
       } else if (allowed(el, granted)) {
         activateElement(el);
       } else if (el.tagName === 'IFRAME' || el.hasAttribute('data-consent-placeholder-show')) {
-        placeholder(el, t, onAllowCategories, categoryLabel);
+        placeholder(el, t, openSettings, categoryLabel);
       }
     }
     return chain;
@@ -126,15 +153,14 @@ export function createBlocker(getGranted, t, onAllowCategories, categoryLabel) {
   function watch() {
     if (observer || !window.MutationObserver) return;
     observer = new MutationObserver((records) => {
+      const roots = new Set();
       for (const r of records) {
         for (const n of Array.from(r.addedNodes)) {
-          if (n.nodeType !== 1) continue;
-          if ((n.matches && n.matches(SELECTOR)) || (n.querySelector && n.querySelector(SELECTOR))) {
-            scan(n.parentNode || document);
-            return;
-          }
+          if (n.nodeType !== 1 || n.hasAttribute('data-consent-placeholder')) continue;
+          if ((n.matches && n.matches(SELECTOR)) || (n.querySelector && n.querySelector(SELECTOR))) roots.add(n);
         }
       }
+      roots.forEach((n) => { if (n.isConnected) scan(n); });
     });
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }

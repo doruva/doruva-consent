@@ -6,7 +6,12 @@
     var rows = body.querySelectorAll('tr');
     var last = rows[rows.length - 1];
     var copy = last.cloneNode(true);
-    var i = rows.length;
+    // Next free index: rows can be removed, so the count may already be in use.
+    var i = 0;
+    body.querySelectorAll('[name*="[custom_cookies]["]').forEach(function (f) {
+      var m = /\[custom_cookies\]\[(\d+)\]/.exec(f.name);
+      if (m) i = Math.max(i, parseInt(m[1], 10) + 1);
+    });
     copy.querySelectorAll('input, select').forEach(function (f) {
       f.name = f.name.replace(/\[custom_cookies\]\[\d+\]/, '[custom_cookies][' + i + ']');
       if (f.tagName === 'INPUT') f.value = '';

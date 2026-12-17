@@ -1,10 +1,15 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Doruva Consent 1.0.0\n"
-"Language: tr_TR\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-17T18:34:37+00:00\n"
+"PO-Revision-Date: 2026-12-17T18:34:37+00:00\n"
+"Language: tr_TR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Domain: doruva-consent\n"
 
@@ -34,7 +39,7 @@ msgid "https://github.com/doruva"
 msgstr "https://github.com/doruva"
 
 #: includes/class-admin.php:35
-#: includes/class-admin.php:228
+#: includes/class-admin.php:231
 msgid "Cookie Consent"
 msgstr "Çerez Onayı"
 
@@ -43,434 +48,426 @@ msgid "Settings"
 msgstr "Ayarlar"
 
 #: includes/class-admin.php:82
-#: includes/class-admin.php:134
-#: includes/class-log.php:189
+#: includes/class-admin.php:137
+#: includes/class-log.php:203
 msgid "Sorry, you are not allowed to do that."
 msgstr "Üzgünüz, bunu yapmanıza izin verilmiyor."
 
 #. translators: %d: HTTP status
-#: includes/class-admin.php:101
+#: includes/class-admin.php:103
 #, php-format
 msgid "HTTP %d"
 msgstr "HTTP %d"
 
-#: includes/class-admin.php:161
+#: includes/class-admin.php:164
 msgid "On"
 msgstr "Açık"
 
-#: includes/class-admin.php:203
+#: includes/class-admin.php:206
 msgid "— Select —"
 msgstr "— Seçin —"
 
-#: includes/class-admin.php:220
+#: includes/class-admin.php:223
 msgid "General"
 msgstr "Genel"
 
-#: includes/class-admin.php:221
+#: includes/class-admin.php:224
 msgid "Services"
 msgstr "Hizmetler"
 
-#: includes/class-admin.php:222
+#: includes/class-admin.php:225
 msgid "Cookies"
 msgstr "Çerezler"
 
-#: includes/class-admin.php:223
+#: includes/class-admin.php:226
 msgid "Texts"
 msgstr "Metinler"
 
-#: includes/class-admin.php:224
+#: includes/class-admin.php:227
 msgid "Consent records"
 msgstr "Onay kayıtları"
 
-#: includes/class-admin.php:229
+#: includes/class-admin.php:232
 msgid "KVKK and GDPR compliant cookie consent with Google Consent Mode v2. Nothing that needs consent runs before the visitor allows it."
 msgstr "Google Consent Mode v2 destekli, KVKK ve GDPR uyumlu çerez onayı. Onay gerektiren hiçbir şey ziyaretçi izin vermeden çalışmaz."
 
-#: includes/class-admin.php:304
-msgid "Google Site Kit sends the Google Consent Mode signals on this site, so this plugin leaves them to Site Kit and passes your visitors' choices to it through the WP Consent API."
-msgstr "Bu sitede Google Consent Mode sinyallerini Google Site Kit gönderiyor; bu eklenti sinyalleri Site Kit'e bırakır ve ziyaretçilerinizin seçimlerini WP Consent API üzerinden ona iletir."
-
-#: includes/class-admin.php:307
+#: includes/class-admin.php:310
 msgid "Select or create a cookie policy page. The banner links to it, and KVKK requires the information notice to be available before consent."
 msgstr "Bir çerez politikası sayfası seçin veya oluşturun. Banner bu sayfaya bağlantı verir; KVKK, aydınlatmanın onaydan önce erişilebilir olmasını ister."
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:310
 msgid "Create a cookie policy page"
 msgstr "Çerez politikası sayfası oluştur"
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:316
 msgid "No services are selected for blocking yet. Scan the site to find the analytics, advertising and embed services it uses."
 msgstr "Henüz engellenecek hizmet seçilmedi. Sitenin kullandığı analiz, reklam ve gömülü içerik hizmetlerini bulmak için siteyi tarayın."
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:316
 msgid "Scan the site"
 msgstr "Siteyi tara"
 
-#: includes/class-admin.php:320
+#: includes/class-admin.php:326
 msgid "Show the cookie banner"
 msgstr "Çerez bannerını göster"
 
-#: includes/class-admin.php:321
+#: includes/class-admin.php:327
 msgid "Cookie policy page"
 msgstr "Çerez politikası sayfası"
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:328
 msgid "Privacy notice page (aydınlatma metni)"
 msgstr "Aydınlatma metni sayfası"
 
-#: includes/class-admin.php:323
-#: includes/class-admin.php:477
+#: includes/class-admin.php:329
+#: includes/class-admin.php:483
 msgid "Categories"
 msgstr "Kategoriler"
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:330
 msgid "Necessary (always on)"
 msgstr "Zorunlu (her zaman açık)"
 
-#: includes/class-admin.php:328
+#: includes/class-admin.php:334
 msgid "Show only the categories your site really uses."
 msgstr "Yalnızca sitenizin gerçekten kullandığı kategorileri gösterin."
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:335
 msgid "Layout"
 msgstr "Yerleşim"
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:335
 msgid "Box in a corner"
 msgstr "Köşede kutu"
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:335
 msgid "Bar"
 msgstr "Şerit"
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:335
 msgid "Centre (dialog)"
 msgstr "Ortada (pencere)"
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:336
 msgid "Position"
 msgstr "Konum"
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:336
 msgid "Left / bottom"
 msgstr "Sol / alt"
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:336
 msgid "Right"
 msgstr "Sağ"
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:336
 msgid "Top (bar only)"
 msgstr "Üst (yalnızca şerit)"
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:337
 msgid "Colour scheme"
 msgstr "Renk düzeni"
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:337
 msgid "Follow the visitor's system"
 msgstr "Ziyaretçinin sistemine uy"
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:337
 msgid "Light"
 msgstr "Açık"
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:337
 msgid "Dark"
 msgstr "Koyu"
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:338
 msgid "Button colour"
 msgstr "Düğme rengi"
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:338
 msgid "Accept, Reject and Settings always share this colour so no choice is pushed."
 msgstr "Kabul, Ret ve Ayarlar düğmeleri her zaman bu rengi paylaşır; böylece hiçbir seçim öne çıkarılmaz."
 
-#: includes/class-admin.php:333
-#: includes/class-admin.php:433
+#: includes/class-admin.php:339
+#: includes/class-admin.php:439
 msgid "Transfer abroad notice"
 msgstr "Yurt dışına aktarım bildirimi"
 
-#: includes/class-admin.php:333
+#: includes/class-admin.php:339
 msgid "Tells visitors that some providers process data outside Türkiye (KVKK art. 9)."
 msgstr "Ziyaretçilere bazı sağlayıcıların verileri Türkiye dışında işlediğini bildirir (KVKK md. 9)."
 
-#: includes/class-admin.php:334
+#: includes/class-admin.php:340
 msgid "Link to Google's data use page"
 msgstr "Google'ın veri kullanımı sayfasına bağlantı"
 
-#: includes/class-admin.php:334
+#: includes/class-admin.php:340
 msgid "Google's EU User Consent Policy audits look for a link to <a href=\"https://business.safety.google/privacy/\" target=\"_blank\" rel=\"noopener\">business.safety.google/privacy</a> when Google services are used."
 msgstr "Google hizmetleri kullanıldığında Google'ın AB Kullanıcı Rızası Politikası denetimleri <a href=\"https://business.safety.google/privacy/\" target=\"_blank\" rel=\"noopener\">business.safety.google/privacy</a> bağlantısını arar."
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:341
 msgid "Floating settings button"
 msgstr "Sabit ayarlar düğmesi"
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:341
 msgid "Lets visitors change or withdraw consent as easily as they gave it. You can also add <code>[doruva_cookie_settings]</code> or a link to <code>#cookie-settings</code> anywhere, e.g. in the footer."
 msgstr "Ziyaretçiler onaylarını verdikleri kadar kolay değiştirebilir veya geri alabilir. Ayrıca istediğiniz yere, örneğin alt bilgiye <code>[doruva_cookie_settings]</code> ya da <code>#cookie-settings</code> bağlantısı ekleyebilirsiniz."
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:342
 msgid "Remember the choice for"
 msgstr "Seçimi hatırlama süresi"
 
-#: includes/class-admin.php:336
-#: includes/class-admin.php:338
+#: includes/class-admin.php:342
+#: includes/class-admin.php:344
 msgid "days"
 msgstr "gün"
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:342
 msgid "Visitors are asked again after this period. The KVKK guide uses 365 days in its example."
 msgstr "Bu süre dolunca ziyaretçilere yeniden sorulur. KVKK rehberindeki örnekte 365 gün kullanılır."
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:343
 msgid "Keep consent records"
 msgstr "Onay kayıtlarını tut"
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:343
 msgid "Stores a random consent ID, time, choices, policy revision and a shortened IP address as proof of consent."
 msgstr "Onayın ispatı için rastgele bir onay kimliği, zaman, seçimler, politika sürümü ve kısaltılmış IP adresi saklanır."
 
-#: includes/class-admin.php:338
+#: includes/class-admin.php:344
 msgid "Delete records after"
 msgstr "Kayıtları silme süresi"
 
 #. translators: %d: revision number
-#: includes/class-admin.php:340
+#: includes/class-admin.php:346
 msgid "Ask everyone again"
 msgstr "Herkese yeniden sor"
 
 #. translators: %d: revision number
-#: includes/class-admin.php:340
+#: includes/class-admin.php:346
 #, php-format
 msgid "Start a new policy revision (now %d)"
 msgstr "Yeni politika sürümü başlat (şu an %d)"
 
 #. translators: %d: revision number
-#: includes/class-admin.php:340
+#: includes/class-admin.php:346
 msgid "Use it when the purposes or providers change. Adding categories or services does this automatically."
 msgstr "Amaçlar veya sağlayıcılar değiştiğinde kullanın. Kategori veya hizmet eklemek bunu otomatik yapar."
 
 #. translators: 1: number of pages, 2: list of services
-#: includes/class-admin.php:360
+#: includes/class-admin.php:366
 #, php-format
 msgid "Scanned %1$d pages. Found and enabled: %2$s."
 msgstr "%1$d sayfa tarandı. Bulunup etkinleştirilenler: %2$s."
 
 #. translators: %s: error message
-#: includes/class-admin.php:364
+#: includes/class-admin.php:370
 #, php-format
 msgid "The site could not load its own pages (%s). Some hosts block these requests; select the services below by hand."
 msgstr "Site kendi sayfalarını yükleyemedi (%s). Bazı sunucular bu istekleri engeller; aşağıdaki hizmetleri elle seçin."
 
 #. translators: %d: number of pages
-#: includes/class-admin.php:368
+#: includes/class-admin.php:374
 #, php-format
 msgid "Scanned %d pages. No known service was found; select any that load only on other pages."
 msgstr "%d sayfa tarandı. Bilinen bir hizmet bulunamadı; yalnızca başka sayfalarda yüklenen hizmet varsa elle seçin."
 
-#: includes/class-admin.php:373
+#: includes/class-admin.php:379
 msgid "Block until consent"
 msgstr "Onaya kadar engelle"
 
-#: includes/class-admin.php:377
+#: includes/class-admin.php:383
 msgid "Selected services are rewritten in the page output so they load only after their category is allowed, and their cookies are listed in the banner and the policy. Other scripts can be blocked by adding type=\"text/plain\" data-consent=\"analytics\" (or functional, marketing) to the script tag."
 msgstr "Seçilen hizmetler sayfa çıktısında yeniden yazılır; yalnızca kategorilerine izin verildikten sonra yüklenir ve çerezleri banner ile politikada listelenir. Diğer betikleri engellemek için betik etiketine type=\"text/plain\" data-consent=\"analytics\" (veya functional, marketing) ekleyin."
 
-#: includes/class-admin.php:378
+#: includes/class-admin.php:384
 msgid "Scan the site again"
 msgstr "Siteyi yeniden tara"
 
-#: includes/class-admin.php:382
+#: includes/class-admin.php:388
 msgid "Google Consent Mode"
 msgstr "Google Consent Mode"
 
-#: includes/class-admin.php:384
+#: includes/class-admin.php:390
 msgid "Basic: Google tags wait for consent (recommended for KVKK)"
 msgstr "Temel: Google etiketleri onayı bekler (KVKK için önerilir)"
 
-#: includes/class-admin.php:385
+#: includes/class-admin.php:391
 msgid "Advanced: Google tags load with consent denied and send cookieless pings"
 msgstr "Gelişmiş: Google etiketleri reddedilmiş onayla yüklenir ve çerezsiz sinyal gönderir"
 
-#: includes/class-admin.php:387
+#: includes/class-admin.php:393
 msgid "Both send the v2 signals (ad_storage, ad_user_data, ad_personalization, analytics_storage). Basic sends nothing to Google before consent. Advanced lets Google model conversions but sends cookieless requests to servers abroad before consent; choose it only if your legal assessment allows it."
 msgstr "İkisi de v2 sinyallerini gönderir (ad_storage, ad_user_data, ad_personalization, analytics_storage). Temel mod onaydan önce Google'a hiçbir şey göndermez. Gelişmiş mod Google'ın dönüşümleri modellemesini sağlar ama onaydan önce yurt dışındaki sunuculara çerezsiz istekler gönderir; yalnızca hukuki değerlendirmeniz izin veriyorsa seçin."
 
-#: includes/class-admin.php:389
+#: includes/class-admin.php:395
 msgid "Redact ad click IDs while ads are denied"
 msgstr "Reklam reddedilmişken tıklama kimliklerini gizle"
 
-#: includes/class-admin.php:389
+#: includes/class-admin.php:395
 msgid "Sets <code>ads_data_redaction</code>."
 msgstr "<code>ads_data_redaction</code> ayarını açar."
 
-#: includes/class-admin.php:390
+#: includes/class-admin.php:396
 msgid "Pass ad click IDs through URLs"
 msgstr "Reklam tıklama kimliklerini URL'lerle aktar"
 
-#: includes/class-admin.php:390
+#: includes/class-admin.php:396
 msgid "Sets <code>url_passthrough</code> to keep conversion measurement when cookies are denied."
 msgstr "Çerezler reddedildiğinde dönüşüm ölçümünü korumak için <code>url_passthrough</code> ayarını açar."
 
-#: includes/class-admin.php:391
+#: includes/class-admin.php:397
 msgid "Also block Google Tag Manager"
 msgstr "Google Tag Manager'ı da engelle"
 
-#: includes/class-admin.php:391
-msgid "Off by default: GTM itself sets no cookies and its tags follow the consent signals. Turn on to keep the whole container off until analytics consent."
-msgstr "Varsayılan olarak kapalı: GTM'nin kendisi çerez bırakmaz ve etiketleri onay sinyallerine uyar. Tüm kapsayıcıyı analiz onayına kadar kapalı tutmak için açın."
-
-#: includes/class-admin.php:400
+#: includes/class-admin.php:406
 msgid "Cookies of the selected services are listed automatically. Add the cookies of your theme and other plugins here (KVKK asks for name, purpose, duration, provider and party)."
 msgstr "Seçilen hizmetlerin çerezleri otomatik listelenir. Temanızın ve diğer eklentilerin çerezlerini buraya ekleyin (KVKK ad, amaç, süre, sağlayıcı ve taraf bilgisini ister)."
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 #: includes/class-policy.php:74
 msgid "Cookie"
 msgstr "Çerez"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 msgid "Category"
 msgstr "Kategori"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 #: includes/class-policy.php:74
 msgid "Provider"
 msgstr "Sağlayıcı"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 #: includes/class-policy.php:74
 msgid "Purpose"
 msgstr "Amaç"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 #: includes/class-policy.php:74
 msgid "Duration"
 msgstr "Süre"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 #: includes/class-policy.php:74
 msgid "Party"
 msgstr "Taraf"
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:407
 #: includes/class-policy.php:74
 msgid "Country"
 msgstr "Ülke"
 
-#: includes/class-admin.php:416
+#: includes/class-admin.php:422
 #: includes/class-policy.php:76
 msgid "First party"
 msgstr "Birinci taraf"
 
-#: includes/class-admin.php:416
+#: includes/class-admin.php:422
 #: includes/class-policy.php:76
 msgid "Third party"
 msgstr "Üçüncü taraf"
 
-#: includes/class-admin.php:418
+#: includes/class-admin.php:424
 msgid "Remove"
 msgstr "Kaldır"
 
-#: includes/class-admin.php:421
+#: includes/class-admin.php:427
 msgid "Add cookie"
 msgstr "Çerez ekle"
 
-#: includes/class-admin.php:431
+#: includes/class-admin.php:437
 msgid "Banner title"
 msgstr "Banner başlığı"
 
-#: includes/class-admin.php:432
+#: includes/class-admin.php:438
 msgid "Banner text ({policy} becomes the policy link)"
 msgstr "Banner metni ({policy} politika bağlantısına dönüşür)"
 
-#: includes/class-admin.php:434
+#: includes/class-admin.php:440
 msgid "Accept button"
 msgstr "Kabul düğmesi"
 
-#: includes/class-admin.php:435
+#: includes/class-admin.php:441
 msgid "Reject button"
 msgstr "Ret düğmesi"
 
-#: includes/class-admin.php:436
+#: includes/class-admin.php:442
 msgid "Settings button"
 msgstr "Ayarlar düğmesi"
 
-#: includes/class-admin.php:437
+#: includes/class-admin.php:443
 msgid "Settings dialog text"
 msgstr "Ayarlar penceresi metni"
 
-#: includes/class-admin.php:440
+#: includes/class-admin.php:446
 msgid "Leave empty to use the built-in texts, which follow the KVKK cookie guide. Do not write \"by using the site you accept cookies\": that is not valid consent."
 msgstr "KVKK çerez rehberine uygun hazır metinleri kullanmak için boş bırakın. \"Siteyi kullanarak çerezleri kabul etmiş olursunuz\" gibi bir ifade yazmayın: bu geçerli bir onay değildir."
 
-#: includes/class-admin.php:459
+#: includes/class-admin.php:465
 msgid "Accept all (banner)"
 msgstr "Tümünü kabul (banner)"
 
-#: includes/class-admin.php:460
+#: includes/class-admin.php:466
 msgid "Reject all (banner)"
 msgstr "Tümünü ret (banner)"
 
-#: includes/class-admin.php:461
+#: includes/class-admin.php:467
 msgid "Accept all (settings)"
 msgstr "Tümünü kabul (ayarlar)"
 
-#: includes/class-admin.php:462
+#: includes/class-admin.php:468
 msgid "Reject all (settings)"
 msgstr "Tümünü ret (ayarlar)"
 
-#: includes/class-admin.php:463
+#: includes/class-admin.php:469
 msgid "Custom choice"
 msgstr "Özel seçim"
 
-#: includes/class-admin.php:464
+#: includes/class-admin.php:470
 msgid "Allowed from an embed"
 msgstr "Gömülü içerikten izin"
 
-#: includes/class-admin.php:466
+#: includes/class-admin.php:472
 msgid "Last 30 days"
 msgstr "Son 30 gün"
 
-#: includes/class-admin.php:468
-#: includes/class-admin.php:487
+#: includes/class-admin.php:474
+#: includes/class-admin.php:493
 msgid "No records yet."
 msgstr "Henüz kayıt yok."
 
-#: includes/class-admin.php:474
+#: includes/class-admin.php:480
 msgid "Export all records (CSV)"
 msgstr "Tüm kayıtları dışa aktar (CSV)"
 
 #. translators: %d: days
-#: includes/class-admin.php:476
+#: includes/class-admin.php:482
 #, php-format
 msgid "Records are deleted automatically after %d days. IP addresses are stored shortened (the last block is removed)."
 msgstr "Kayıtlar %d gün sonra otomatik silinir. IP adresleri kısaltılarak saklanır (son bölüm silinir)."
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:483
 msgid "Time (UTC)"
 msgstr "Zaman (UTC)"
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:483
 msgid "Consent ID"
 msgstr "Onay kimliği"
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:483
 msgid "Choice"
 msgstr "Seçim"
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:483
 msgid "Revision"
 msgstr "Sürüm"
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:483
 msgid "Page"
 msgstr "Sayfa"
 
-#: includes/class-admin.php:477
+#: includes/class-admin.php:483
 msgid "IP (shortened)"
 msgstr "IP (kısaltılmış)"
 
@@ -592,140 +589,156 @@ msgstr "Son güncelleme: %s"
 msgid "Cookie Policy"
 msgstr "Çerez Politikası"
 
-#: includes/class-services.php:35
-#: includes/class-services.php:115
+#: includes/class-services.php:36
+#: includes/class-services.php:116
 msgid "Distinguishes visitors for statistics."
 msgstr "İstatistik için ziyaretçileri ayırt eder."
 
-#: includes/class-services.php:35
 #: includes/class-services.php:36
-#: includes/class-services.php:131
+#: includes/class-services.php:37
+#: includes/class-services.php:132
 msgid "2 years"
 msgstr "2 yıl"
 
-#: includes/class-services.php:35
 #: includes/class-services.php:36
-#: includes/class-services.php:45
+#: includes/class-services.php:37
 #: includes/class-services.php:46
-#: includes/class-services.php:62
+#: includes/class-services.php:47
 #: includes/class-services.php:63
-#: includes/class-services.php:71
+#: includes/class-services.php:64
 #: includes/class-services.php:72
-#: includes/class-services.php:80
+#: includes/class-services.php:73
 #: includes/class-services.php:81
-#: includes/class-services.php:106
+#: includes/class-services.php:82
 #: includes/class-services.php:107
-#: includes/class-services.php:123
-#: includes/class-services.php:131
-#: includes/class-services.php:140
+#: includes/class-services.php:108
+#: includes/class-services.php:124
+#: includes/class-services.php:132
+#: includes/class-services.php:141
 msgid "USA"
 msgstr "ABD"
 
-#: includes/class-services.php:36
+#: includes/class-services.php:37
 msgid "Keeps the session state for statistics."
 msgstr "İstatistik için oturum durumunu tutar."
 
-#: includes/class-services.php:45
-#: includes/class-services.php:80
+#: includes/class-services.php:46
 #: includes/class-services.php:81
+#: includes/class-services.php:82
 msgid "Measures ad conversions."
 msgstr "Reklam dönüşümlerini ölçer."
 
-#: includes/class-services.php:45
-#: includes/class-services.php:62
+#: includes/class-services.php:46
 #: includes/class-services.php:63
-#: includes/class-services.php:106
+#: includes/class-services.php:64
+#: includes/class-services.php:107
 msgid "3 months"
 msgstr "3 ay"
 
-#: includes/class-services.php:46
+#: includes/class-services.php:47
 msgid "Shows and measures personalised ads."
 msgstr "Kişiselleştirilmiş reklam gösterir ve ölçer."
 
-#: includes/class-services.php:46
-#: includes/class-services.php:81
-#: includes/class-services.php:98
+#: includes/class-services.php:47
+#: includes/class-services.php:82
+#: includes/class-services.php:99
 msgid "13 months"
 msgstr "13 ay"
 
-#: includes/class-services.php:62
+#: includes/class-services.php:63
 msgid "Measures and targets ads on Meta."
 msgstr "Meta'daki reklamları ölçer ve hedefler."
 
-#: includes/class-services.php:63
+#: includes/class-services.php:64
 msgid "Stores the last ad click."
 msgstr "Son reklam tıklamasını saklar."
 
-#: includes/class-services.php:71
+#: includes/class-services.php:72
 msgid "Keeps the Clarity user ID."
 msgstr "Clarity kullanıcı kimliğini tutar."
 
-#: includes/class-services.php:71
-#: includes/class-services.php:89
-#: includes/class-services.php:107
-#: includes/class-services.php:115
+#: includes/class-services.php:72
+#: includes/class-services.php:90
+#: includes/class-services.php:108
+#: includes/class-services.php:116
 msgid "1 year"
 msgstr "1 yıl"
 
-#: includes/class-services.php:72
+#: includes/class-services.php:73
 msgid "Joins page views into one session recording."
 msgstr "Sayfa görüntülemelerini tek oturum kaydında birleştirir."
 
-#: includes/class-services.php:72
-#: includes/class-services.php:80
+#: includes/class-services.php:73
+#: includes/class-services.php:81
 msgid "1 day"
 msgstr "1 gün"
 
-#: includes/class-services.php:89
+#: includes/class-services.php:90
 msgid "Keeps the Hotjar user ID."
 msgstr "Hotjar kullanıcı kimliğini tutar."
 
-#: includes/class-services.php:89
 #: includes/class-services.php:90
+#: includes/class-services.php:91
 msgid "EU (Ireland)"
 msgstr "AB (İrlanda)"
 
-#: includes/class-services.php:90
+#: includes/class-services.php:91
 msgid "Keeps the current session."
 msgstr "Geçerli oturumu tutar."
 
-#: includes/class-services.php:90
+#: includes/class-services.php:91
 msgid "30 minutes"
 msgstr "30 dakika"
 
-#: includes/class-services.php:98
+#: includes/class-services.php:99
 msgid "Measures and targets ads on TikTok."
 msgstr "TikTok'taki reklamları ölçer ve hedefler."
 
-#: includes/class-services.php:98
+#: includes/class-services.php:99
 msgid "USA / Singapore"
 msgstr "ABD / Singapur"
 
-#: includes/class-services.php:106
+#: includes/class-services.php:107
 msgid "Matches visitors for ad measurement."
 msgstr "Reklam ölçümü için ziyaretçileri eşleştirir."
 
-#: includes/class-services.php:107
+#: includes/class-services.php:108
 msgid "Identifies the browser."
 msgstr "Tarayıcıyı tanımlar."
 
-#: includes/class-services.php:115
+#: includes/class-services.php:116
 msgid "Russia"
 msgstr "Rusya"
 
-#: includes/class-services.php:123
+#: includes/class-services.php:124
 msgid "Estimates bandwidth and remembers player settings."
 msgstr "Bant genişliğini tahmin eder ve oynatıcı ayarlarını hatırlar."
 
-#: includes/class-services.php:123
-#: includes/class-services.php:140
+#: includes/class-services.php:124
+#: includes/class-services.php:141
 msgid "6 months"
 msgstr "6 ay"
 
-#: includes/class-services.php:131
+#: includes/class-services.php:132
 msgid "Remembers player settings and counts plays."
 msgstr "Oynatıcı ayarlarını hatırlar ve oynatmaları sayar."
 
-#: includes/class-services.php:140
+#: includes/class-services.php:141
 msgid "Remembers map preferences."
 msgstr "Harita tercihlerini hatırlar."
+
+#: includes/class-admin.php:307
+msgid "Google Site Kit consent mode is on. This plugin passes your visitors' choices to Site Kit through the WP Consent API and also sends its own denied default, which covers visitors outside Site Kit's regions (for example Turkey)."
+msgstr "Google Site Kit onay modu açık. Bu eklenti ziyaretçi tercihlerini WP Consent API üzerinden Site Kit'e iletir ve Site Kit'in bölgeleri dışındaki ziyaretçiler (örneğin Türkiye) için kendi reddedilmiş varsayılan sinyalini de gönderir."
+
+#: includes/class-admin.php:313
+msgid "The cookie policy page is not published yet, so the banner does not link to it. Review the text, then publish the page."
+msgstr "Çerez politikası sayfası henüz yayımlanmadı, bu yüzden banner bu sayfaya bağlantı vermiyor. Metni gözden geçirip sayfayı yayımlayın."
+
+#: includes/class-admin.php:313
+msgid "Edit the cookie policy page"
+msgstr "Çerez politikası sayfasını düzenle"
+
+#: includes/class-admin.php:397
+msgid "On by default, so no request reaches Google before consent. Turn off only if every tag in your container has consent settings (Google tags follow Consent Mode on their own; set \"Require additional consent\" for the others)."
+msgstr "Varsayılan olarak açık; böylece onaydan önce Google'a hiçbir istek gitmez. Yalnızca kapsayıcınızdaki her etiketin onay ayarı varsa kapatın (Google etiketleri Consent Mode'a kendiliğinden uyar; diğerleri için \"Ek onay gerektir\" ayarını yapın)."

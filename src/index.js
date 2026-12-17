@@ -2,7 +2,7 @@ import * as store from './storage.js';
 import { pickLang, translator } from './i18n.js';
 import { createBlocker } from './blocker.js';
 import { createUI } from './ui.js';
-import { sendDefaults, sendUpdate, KNOWN_COOKIES } from './vendors.js';
+import { sendDefaults, sendUpdate, sendVendorUpdate, KNOWN_COOKIES } from './vendors.js';
 
 export const VERSION = typeof __VERSION__ !== 'undefined' ? __VERSION__ : 'dev';
 
@@ -53,6 +53,12 @@ function onReady(fn) {
   else fn();
 }
 
+function toPattern(name) {
+  // "_ga_*" style names from cookie tables become prefix patterns.
+  if (typeof name !== 'string' || name.indexOf('*') === -1) return name;
+  return new RegExp('^' + name.split('*').map((x) => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
+}
+
 function matches(name, pattern) {
   return typeof pattern === 'string' ? name === pattern : pattern.test(name);
 }
@@ -73,13 +79,19 @@ export function createConsent(input) {
     try { document.dispatchEvent(new CustomEvent('doruva:' + type, { detail })); } catch (e) { /* old browsers */ }
   }
 
-  function deleteWithdrawnCookies(withdrawn) {
+  // Removes cookies of every category that is not granted (not only the ones withdrawn
+  // on this page: a visitor may have accepted under an older revision or expired record).
+  function deleteDeniedCookies(choices) {
     const names = document.cookie ? document.cookie.split('; ').map((p) => p.slice(0, p.indexOf('='))) : [];
-    for (const cat of withdrawn) {
+    if (!names.length) return 0;
+    let n = 0;
+    for (const cat of optional) {
+      if (choices[cat]) continue;
       const conf = cfg.categories.find((c) => c.id === cat) || {};
-      const patterns = (KNOWN_COOKIES[cat] || []).concat((conf.cookies || []).map((x) => x.pattern ? new RegExp(x.pattern) : x.name).filter(Boolean));
-      for (const n of names) if (patterns.some((p) => matches(n, p))) store.deleteCookie(n, cfg.cookieDomain);
+      const patterns = (KNOWN_COOKIES[cat] || []).concat((conf.cookies || []).map((x) => x.pattern ? new RegExp(x.pattern) : toPattern(x.name)).filter(Boolean));
+      for (const name of names) if (patterns.some((p) => matches(name, p))) { store.deleteCookie(name, cfg.cookieDomain); n++; }
     }
+    return n;
   }
 
   function log(rec) {
@@ -102,9 +114,11 @@ export function createConsent(input) {
     log(record);
     ui.hideBanner();
     ui.showReopen();
-    blocker.scan();
+    // Vendor scripts released by this scan (Clarity, Meta, TikTok) did not exist when
+    // the update above was sent; send it again once they have loaded.
+    blocker.scan().then(() => sendVendorUpdate(cfg, next, prev));
     const withdrawn = prev ? optional.filter((id) => prev[id] && !next[id]) : [];
-    if (withdrawn.length) deleteWithdrawnCookies(withdrawn);
+    deleteDeniedCookies(next);
     const detail = { choices: granted(), method: record.m, id: record.id, revision: cfg.revision, withdrawn };
     emit('consent', detail);
     if (typeof cfg.onChange === 'function') { try { cfg.onChange(detail); } catch (e) { /* ignore */ } }
@@ -121,11 +135,7 @@ export function createConsent(input) {
   };
 
   const ui = createUI(cfg, t, actions);
-  const blocker = createBlocker(granted, t, (cats) => {
-    const next = Object.assign({}, state || empty());
-    for (const c of cats) if (optional.includes(c)) next[c] = true;
-    decide(next, 'placeholder');
-  }, ui.categoryLabel);
+  const blocker = createBlocker(granted, t, () => ui.openModal(), ui.categoryLabel);
 
   // 1. Signals before any tag runs.
   sendDefaults(cfg);
@@ -138,7 +148,7 @@ export function createConsent(input) {
     sendUpdate(cfg, state, null);
   }
   onReady(() => {
-    blocker.scan();
+    blocker.scan().then(() => { if (state) sendVendorUpdate(cfg, state, null); });
     blocker.watch();
     if (state) ui.showReopen();
     else if (cfg.autoShow) ui.showBanner();
@@ -161,7 +171,15 @@ export function createConsent(input) {
     set: (choices) => decide(Object.assign({}, state || empty(), choices), 'custom_api'),
     show: () => ui.openModal(),
     showBanner: () => ui.showBanner(),
-    reset: () => { store.clear(cfg.cookieName, cfg.cookieDomain); state = null; record = null; ui.showBanner(); },
+    reset: () => {
+      const prev = state;
+      store.clear(cfg.cookieName, cfg.cookieDomain);
+      state = null; record = null;
+      sendUpdate(cfg, empty(), prev);
+      deleteDeniedCookies(empty());
+      emit('reset', {});
+      ui.showBanner();
+    },
     on: (type, fn) => { listeners.push({ type, fn }); return () => { const i = listeners.findIndex((l) => l.fn === fn); if (i >= 0) listeners.splice(i, 1); }; },
   };
   return api;

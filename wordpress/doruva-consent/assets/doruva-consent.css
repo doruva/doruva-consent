@@ -93,7 +93,10 @@
 }
 .dc-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: calc(var(--dc-z) - 1);
   background: rgba(8, 12, 18, 0.45);
 }
@@ -359,6 +362,21 @@
 .dc-placeholder__title {
   margin: 0;
   font-weight: 700;
+}
+.dc-placeholder__link {
+  background: none;
+  border: 0;
+  padding: 8px;
+  min-height: 44px;
+  font: inherit;
+  font-size: .9em;
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.dc-placeholder__link:focus-visible {
+  outline: 2px solid var(--dc-accent, #0e7a57);
+  outline-offset: 2px;
 }
 .dc-placeholder__text {
   margin: 0;

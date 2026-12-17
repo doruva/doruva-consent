@@ -105,8 +105,40 @@ export function createUI(cfg, t, actions) {
     root.append(banner);
   }
 
+  // Keyboard handling lives on the document, so it keeps working when focus has left
+  // the dialog (a click on plain text inside it moves focus to <body>).
+  function activeDialog() {
+    if (modal && !modal.hidden) return modal;
+    if (banner && !banner.hidden && cfg.layout === 'center') return banner;
+    return null;
+  }
+  let keysBound = false;
+  function bindKeys() {
+    if (keysBound) return;
+    keysBound = true;
+    document.addEventListener('keydown', (e) => {
+      const box = activeDialog();
+      if (!box) return;
+      if (e.key === 'Escape' || e.key === 'Esc') {
+        // Escape closes the settings; it never counts as a choice.
+        if (box === modal) { e.preventDefault(); closeModal(); }
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const f = Array.from(box.querySelectorAll(FOCUSABLE)).filter((x) => x.offsetParent !== null || x === document.activeElement);
+      if (!f.length) return;
+      const first = f[0];
+      const last = f[f.length - 1];
+      const inside = box.contains(document.activeElement) && document.activeElement !== box;
+      if (!inside) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }, true);
+  }
+
   function showBanner() {
     mount();
+    bindKeys();
     if (!banner) buildBanner();
     banner.hidden = false;
     if (overlay) overlay.hidden = false;
@@ -166,7 +198,7 @@ export function createUI(cfg, t, actions) {
       for (const input of Array.from(modal.querySelectorAll('input[data-dc-category]'))) out[input.getAttribute('data-dc-category')] = input.checked;
       return out;
     };
-    modal = el('div', { class: 'dc-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'dc-modal-title', 'aria-describedby': 'dc-modal-text' },
+    modal = el('div', { class: 'dc-modal', tabindex: '-1', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'dc-modal-title', 'aria-describedby': 'dc-modal-text' },
       el('div', { class: 'dc-modal__head' },
         el('h2', { class: 'dc-modal__title', id: 'dc-modal-title', text: t('modalTitle') }),
         el('button', { type: 'button', class: 'dc-x', 'aria-label': t('close'), text: '×', onclick: () => closeModal() }),
@@ -186,16 +218,6 @@ export function createUI(cfg, t, actions) {
         el('button', { type: 'button', class: 'dc-btn dc-btn--equal', 'data-dc-action': 'accept', text: t('acceptAll'), onclick: () => { actions.acceptAll('modal'); closeModal(true); } }),
       )),
     );
-    modal.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
-      if (e.key !== 'Tab') return;
-      const f = Array.from(modal.querySelectorAll(FOCUSABLE)).filter((x) => x.offsetParent !== null || x === document.activeElement);
-      if (!f.length) return;
-      const first = f[0];
-      const last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    });
     if (!overlay) { overlay = el('div', { class: 'dc-overlay', hidden: true }); root.append(overlay); }
     overlay.addEventListener('click', () => { if (modal && !modal.hidden) closeModal(); });
     root.append(modal);
@@ -203,6 +225,7 @@ export function createUI(cfg, t, actions) {
 
   function openModal() {
     mount();
+    bindKeys();
     lastFocus = document.activeElement;
     if (modal) modal.remove();
     buildModal();

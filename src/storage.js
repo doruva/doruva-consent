@@ -12,7 +12,9 @@ export function readCookie(name) {
   const parts = document.cookie ? document.cookie.split('; ') : [];
   for (const part of parts) {
     const i = part.indexOf('=');
-    if (part.slice(0, i) === name) return decodeURIComponent(part.slice(i + 1));
+    if (part.slice(0, i) === name) {
+      try { return decodeURIComponent(part.slice(i + 1)); } catch (e) { return null; }
+    }
   }
   return null;
 }
@@ -27,10 +29,15 @@ export function writeCookie(name, value, days, domain) {
 
 export function deleteCookie(name, domain) {
   const host = location.hostname;
-  const domains = [undefined, domain, host, '.' + host];
-  // Also try the registrable parent (example.com for www.example.com).
+  const domains = [undefined, domain];
+  // Every parent domain with at least two labels: www.shop.example.com.tr ->
+  // .www.shop.example.com.tr, .shop.example.com.tr, .example.com.tr, .com.tr.
+  // Browsers ignore the public suffix ones, so trying them is harmless.
   const bits = host.split('.');
-  if (bits.length > 2) domains.push('.' + bits.slice(-2).join('.'));
+  for (let i = 0; i <= bits.length - 2; i++) {
+    const d = bits.slice(i).join('.');
+    domains.push(d, '.' + d);
+  }
   for (const d of domains) {
     document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
   }
@@ -45,7 +52,7 @@ export function load(cookieName, revision) {
   if (!raw) return null;
   try {
     const rec = JSON.parse(raw);
-    if (!rec || typeof rec !== 'object' || typeof rec.c !== 'object') return null;
+    if (!rec || typeof rec !== 'object' || !rec.c || typeof rec.c !== 'object') return null;
     // A new policy revision asks everyone again.
     if (revision != null && rec.v !== revision) return null;
     return rec;

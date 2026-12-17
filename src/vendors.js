@@ -58,15 +58,7 @@ export function sendUpdate(cfg, c, previous) {
     window.uetq = window.uetq || [];
     window.uetq.push('consent', 'update', { ad_storage: G(c.marketing) });
   }
-  if (cfg.vendors.clarity && typeof window.clarity === 'function') {
-    window.clarity('consentv2', { ad_Storage: G(c.marketing), analytics_Storage: G(c.analytics) });
-    if (previous && previous.analytics && !c.analytics) window.clarity('consent', false);
-  }
-  if (cfg.vendors.meta && typeof window.fbq === 'function') window.fbq('consent', c.marketing ? 'grant' : 'revoke');
-  if (cfg.vendors.tiktok && window.ttq) {
-    if (c.marketing && typeof window.ttq.grantConsent === 'function') window.ttq.grantConsent();
-    if (!c.marketing && typeof window.ttq.revokeConsent === 'function') window.ttq.revokeConsent();
-  }
+  sendVendorUpdate(cfg, c, previous);
   // WordPress WP Consent API (and anything listening to it, e.g. Site Kit).
   if (typeof window.wp_set_consent === 'function') {
     const map = { functional: c.functional, preferences: c.functional, statistics: c.analytics, 'statistics-anonymous': c.analytics, marketing: c.marketing };
@@ -76,7 +68,23 @@ export function sendUpdate(cfg, c, previous) {
 
 /** Known cookies per category, deleted when that category is withdrawn. */
 export const KNOWN_COOKIES = {
-  analytics: ['_ga', /^_ga_/, '_gid', /^_gat/, '_clck', '_clsk', /^_hj/, '_pk_id', '_pk_ses', /^_pk_/, 'ajs_anonymous_id'],
+  analytics: ['_ga', /^_ga_/, '_gid', /^_gat/, '_clck', '_clsk', /^_hj/, '_pk_id', '_pk_ses', /^_pk_/, 'ajs_anonymous_id', /^_ym/, 'yandexuid', 'ymex'],
   marketing: [/^_gcl_/, '_fbp', '_fbc', '_uetsid', '_uetvid', '_ttp', /^_tt_/, 'IDE', 'test_cookie', /^li_/, 'lidc', 'bcookie', /^_rdt_/, /^_pin_/],
   functional: [],
 };
+
+/**
+ * Pixel-style vendors only exist once their (consent-gated) script has run, so this
+ * part is sent again after the blocker has released those scripts.
+ */
+export function sendVendorUpdate(cfg, c, previous) {
+  if (cfg.vendors.clarity && typeof window.clarity === 'function') {
+    window.clarity('consentv2', { ad_Storage: G(c.marketing), analytics_Storage: G(c.analytics) });
+    if (previous && previous.analytics && !c.analytics) window.clarity('consent', false);
+  }
+  if (cfg.vendors.meta && typeof window.fbq === 'function') window.fbq('consent', c.marketing ? 'grant' : 'revoke');
+  if (cfg.vendors.tiktok && window.ttq) {
+    if (c.marketing && typeof window.ttq.grantConsent === 'function') window.ttq.grantConsent();
+    if (!c.marketing && typeof window.ttq.revokeConsent === 'function') window.ttq.revokeConsent();
+  }
+}

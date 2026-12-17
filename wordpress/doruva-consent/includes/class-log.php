@@ -89,6 +89,13 @@ class Log {
 	 */
 	public static function truncated_ip() {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		/**
+		 * Client IP before truncation. Sites behind a trusted proxy or CDN can return the
+		 * forwarded address here (for example CF-Connecting-IP behind Cloudflare).
+		 *
+		 * @param string $ip REMOTE_ADDR.
+		 */
+		$ip = (string) apply_filters( 'doruva_consent_client_ip', $ip );
 		if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
 			return preg_replace( '/\.\d+$/', '.0', $ip );
 		}
@@ -118,13 +125,20 @@ class Log {
 		if ( ! preg_match( '/^[a-f0-9]{16,32}$/', $id ) ) {
 			return new \WP_Error( 'doruva_consent_invalid', 'Invalid id.', array( 'status' => 400 ) );
 		}
-		$ip  = self::truncated_ip();
-		$key = 'doruva_consent_rl_' . md5( $ip );
-		$hit = (int) get_transient( $key );
-		if ( $hit >= 30 ) {
-			return new \WP_Error( 'doruva_consent_rate', 'Too many requests.', array( 'status' => 429 ) );
+		// Two limits: per consent ID (one visitor clicking repeatedly) and a generous one per
+		// network, since many visitors can share an address (mobile carriers, offices, proxies).
+		$limits = array(
+			'doruva_consent_rl_id_' . md5( $id )                   => 10,
+			'doruva_consent_rl_ip_' . md5( self::truncated_ip() ) => (int) apply_filters( 'doruva_consent_log_rate_limit', 300 ),
+		);
+		foreach ( $limits as $key => $max ) {
+			if ( (int) get_transient( $key ) >= $max ) {
+				return new \WP_Error( 'doruva_consent_rate', 'Too many requests.', array( 'status' => 429 ) );
+			}
 		}
-		set_transient( $key, $hit + 1, MINUTE_IN_SECONDS );
+		foreach ( $limits as $key => $max ) {
+			set_transient( $key, (int) get_transient( $key ) + 1, MINUTE_IN_SECONDS );
+		}
 
 		$choices = array();
 		foreach ( array( 'functional', 'analytics', 'marketing' ) as $cat ) {

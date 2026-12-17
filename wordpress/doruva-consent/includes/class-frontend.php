@@ -111,8 +111,9 @@ class Frontend {
 			'theme'           => $s['theme'],
 			'revision'        => (int) $s['revision'],
 			'expiresDays'     => (int) $s['expires_days'],
-			'cookiePolicyUrl' => $s['policy_page'] ? get_permalink( $s['policy_page'] ) : null,
-			'privacyUrl'      => $s['privacy_page'] ? get_permalink( $s['privacy_page'] ) : ( get_privacy_policy_url() ? get_privacy_policy_url() : null ),
+			// A draft page would be a dead link for visitors.
+			'cookiePolicyUrl' => $s['policy_page'] && 'publish' === get_post_status( $s['policy_page'] ) ? get_permalink( $s['policy_page'] ) : null,
+			'privacyUrl'      => $s['privacy_page'] && 'publish' === get_post_status( $s['privacy_page'] ) ? get_permalink( $s['privacy_page'] ) : ( get_privacy_policy_url() ? get_privacy_policy_url() : null ),
 			'transferNotice'  => (bool) $s['transfer_notice'],
 			'googleNotice'    => (bool) $s['google_notice'],
 			'reopenButton'    => (bool) $s['reopen_button'],
@@ -120,7 +121,9 @@ class Frontend {
 			'categories'      => $cats,
 			'texts'           => $s['texts'] ? $s['texts'] : null,
 			'google'          => array(
-				'enabled'          => ! self::site_kit_consent_mode(),
+				// Kept on with Site Kit too: Site Kit's own default covers only its region list
+				// (EEA, UK, Switzerland), so visitors elsewhere would get no denied default.
+				'enabled'          => true,
 				'mode'             => $s['google_mode'],
 				'adsDataRedaction' => (bool) $s['ads_redaction'],
 				'urlPassthrough'   => (bool) $s['url_passthrough'],
@@ -179,7 +182,7 @@ class Frontend {
 			return;
 		}
 		$js = "(function(){window.wp_consent_type='optin';document.dispatchEvent(new CustomEvent('wp_consent_type_defined'));"
-			. "var c=window.DoruvaConsent;if(!c||!c.decided||!c.decided()||typeof window.wp_set_consent!=='function')return;var g=c.get();"
+			. "var c=window.DoruvaConsent;if(!c||!c.get||typeof window.wp_set_consent!=='function')return;var g=c.get();"
 			. "var m={functional:g.functional,preferences:g.functional,statistics:g.analytics,'statistics-anonymous':g.analytics,marketing:g.marketing};"
 			. "for(var k in m){window.wp_set_consent(k,m[k]?'allow':'deny');}})();";
 		wp_print_inline_script_tag( $js, array( 'id' => 'doruva-consent-wpca' ) );

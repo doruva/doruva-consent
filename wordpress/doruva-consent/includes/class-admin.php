@@ -88,9 +88,11 @@ class Admin {
 		foreach ( get_posts( array( 'post_type' => array( 'post', 'page' ), 'numberposts' => 4, 'post_status' => 'publish', 'fields' => 'ids' ) ) as $pid ) {
 			$pages[] = get_permalink( $pid );
 		}
+		// A random token lets these requests see the unblocked page; visitors cannot guess it.
+		$token = wp_generate_password( 40, false, false );
+		set_transient( 'doruva_consent_scan_token', $token, 5 * MINUTE_IN_SECONDS );
 		foreach ( array_unique( $pages ) as $url ) {
-			// The page is requested with ?doruva_consent_scan so the blocker leaves it untouched.
-			$res = wp_remote_get( add_query_arg( 'doruva_consent_scan', '1', $url ), array( 'timeout' => 15, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
+			$res = wp_remote_get( add_query_arg( 'doruva_consent_scan', rawurlencode( $token ), $url ), array( 'timeout' => 15, 'sslverify' => apply_filters( 'https_local_ssl_verify', false ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core filter.
 			if ( is_wp_error( $res ) ) {
 				$errors[] = $res->get_error_message();
 				continue;
@@ -113,6 +115,7 @@ class Admin {
 		$all             = Settings::all();
 		$all['services'] = array_values( array_unique( array_merge( (array) $all['services'], array_keys( $found ) ) ) );
 		update_option( Settings::OPTION, Settings::sanitize( $all ) );
+		delete_transient( 'doruva_consent_scan_token' );
 		set_transient(
 			'doruva_consent_scan_' . get_current_user_id(),
 			array(
@@ -301,10 +304,13 @@ class Admin {
 	 */
 	protected function notices( $s ) {
 		if ( Frontend::site_kit_consent_mode() ) {
-			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Google Site Kit sends the Google Consent Mode signals on this site, so this plugin leaves them to Site Kit and passes your visitors\' choices to it through the WP Consent API.', 'doruva-consent' ) . '</p></div>';
+			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Google Site Kit consent mode is on. This plugin passes your visitors\' choices to Site Kit through the WP Consent API and also sends its own denied default, which covers visitors outside Site Kit\'s regions (for example Turkey).', 'doruva-consent' ) . '</p></div>';
 		}
 		if ( ! $s['policy_page'] ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'Select or create a cookie policy page. The banner links to it, and KVKK requires the information notice to be available before consent.', 'doruva-consent' ) . '</p><p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=doruva_consent_policy' ), 'doruva_consent_policy' ) ) . '">' . esc_html__( 'Create a cookie policy page', 'doruva-consent' ) . '</a></p></div>';
+		}
+		if ( $s['policy_page'] && 'publish' !== get_post_status( $s['policy_page'] ) ) {
+			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'The cookie policy page is not published yet, so the banner does not link to it. Review the text, then publish the page.', 'doruva-consent' ) . '</p><p><a class="button" href="' . esc_url( (string) get_edit_post_link( $s['policy_page'] ) ) . '">' . esc_html__( 'Edit the cookie policy page', 'doruva-consent' ) . '</a></p></div>';
 		}
 		if ( ! $s['services'] ) {
 			echo '<div class="notice notice-warning inline"><p>' . esc_html__( 'No services are selected for blocking yet. Scan the site to find the analytics, advertising and embed services it uses.', 'doruva-consent' ) . '</p><p><a class="button button-primary" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=doruva_consent_scan' ), 'doruva_consent_scan' ) ) . '">' . esc_html__( 'Scan the site', 'doruva-consent' ) . '</a></p></div>';
@@ -388,7 +394,7 @@ class Admin {
 		);
 		$this->check( $s, 'ads_redaction', __( 'Redact ad click IDs while ads are denied', 'doruva-consent' ), __( 'Sets <code>ads_data_redaction</code>.', 'doruva-consent' ) );
 		$this->check( $s, 'url_passthrough', __( 'Pass ad click IDs through URLs', 'doruva-consent' ), __( 'Sets <code>url_passthrough</code> to keep conversion measurement when cookies are denied.', 'doruva-consent' ) );
-		$this->check( $s, 'block_gtm', __( 'Also block Google Tag Manager', 'doruva-consent' ), __( 'Off by default: GTM itself sets no cookies and its tags follow the consent signals. Turn on to keep the whole container off until analytics consent.', 'doruva-consent' ) );
+		$this->check( $s, 'block_gtm', __( 'Also block Google Tag Manager', 'doruva-consent' ), __( 'On by default, so no request reaches Google before consent. Turn off only if every tag in your container has consent settings (Google tags follow Consent Mode on their own; set "Require additional consent" for the others).', 'doruva-consent' ) );
 	}
 
 	/**

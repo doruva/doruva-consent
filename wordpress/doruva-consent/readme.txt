@@ -18,8 +18,9 @@ Doruva Consent shows a clear cookie banner and makes sure nothing that needs con
 
 * **Accept all, Reject all and Cookie settings on the first layer**, with the same colour, size and font. No pre-ticked boxes, no "by using this site you accept".
 * **Per-purpose choices:** Functional, Analytics and Marketing start switched off. Necessary cookies are shown as always on and never asked for.
-* **Prior blocking:** known services are found in the page output and kept inert until their category is allowed. Google Analytics, Google Ads, Google Tag Manager (optional), Meta Pixel, Microsoft Clarity, Microsoft Advertising (UET), Hotjar, TikTok Pixel, LinkedIn Insight, Yandex Metrica, YouTube, Vimeo and Google Maps are built in.
-* **Click-to-load embeds:** a blocked video or map shows a placeholder with "Allow and show".
+* **Prior blocking:** known services are found in the page output and kept inert until their category is allowed. Google Analytics, Google Ads, Google Tag Manager, Meta Pixel, Microsoft Clarity, Microsoft Advertising (UET), Hotjar, TikTok Pixel, LinkedIn Insight, Yandex Metrica, YouTube, Vimeo and Google Maps are built in.
+* **Click-to-load embeds:** a blocked video or map shows a placeholder. "Show this content" loads only that embed, without giving consent to the whole category.
+* **Works with delay plugins:** scripts delayed by WP Rocket, LiteSpeed Cache or Flying Scripts and lazy-loaded iframes are blocked as well.
 * **Withdraw any time:** a small cookie button and a `[doruva_cookie_settings]` link reopen the settings. Withdrawing deletes the category's cookies and reloads the page so already loaded tags stop.
 * **Asks again** after the period you choose (365 days by default) or when you start a new policy revision.
 
@@ -72,7 +73,11 @@ Yes. The banner follows the site language and ships with Turkish and English tex
 
 = I use Google Tag Manager. What should I do? =
 
-Keep GTM unblocked (the default). Doruva Consent sends the consent default before GTM loads and pushes `doruva_consent_update` with the choices; set "Require additional consent" on non-Google tags in GTM.
+By default the whole container waits for analytics consent, so nothing reaches Google before a choice. If every tag in your container has consent settings, you can turn "Also block Google Tag Manager" off: Doruva Consent sends the consent default before GTM loads and pushes `doruva_consent_update` with the choices. Set "Require additional consent" on non-Google tags.
+
+= My site is behind Cloudflare. Are the consent records correct? =
+
+The records store the shortened address that reaches WordPress. Behind a proxy, return the visitor's address with the `doruva_consent_client_ip` filter, for example from the `CF-Connecting-IP` header when the request really comes from Cloudflare.
 
 = Which mode should I choose for Google? =
 

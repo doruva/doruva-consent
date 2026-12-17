@@ -36,7 +36,7 @@ class Settings {
 			'google_mode'      => 'basic',
 			'ads_redaction'    => true,
 			'url_passthrough'  => false,
-			'block_gtm'        => false,
+			'block_gtm'        => true,
 			'services'         => array(),
 			'revision'         => 1,
 			'expires_days'     => 365,
@@ -122,7 +122,10 @@ class Settings {
 			foreach ( (array) $set as $key => $value ) {
 				$value = sanitize_textarea_field( $value );
 				if ( '' !== trim( $value ) ) {
-					$texts[ $lang ][ sanitize_key( $key ) ] = $value;
+					$key = substr( preg_replace( '/[^A-Za-z_]/', '', (string) $key ), 0, 40 ); // Keys are camelCase (bannerTitle).
+					if ( '' !== $key ) {
+						$texts[ $lang ][ $key ] = $value;
+					}
 				}
 			}
 		}
