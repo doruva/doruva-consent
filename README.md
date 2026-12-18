@@ -98,7 +98,9 @@ Check it with [Tag Assistant](https://tagassistant.google.com): the first *Conse
 
 ### Google Tag Manager
 
-Put the Doruva Consent snippet **above** the GTM snippet. The default reaches the dataLayer first, and each choice pushes:
+Prefer a template? Import [doruva-consent-gtm](https://github.com/doruva/doruva-consent-gtm) (`template.tpl`) under *Templates → Tag Templates → New → Import*, fire it on **Consent Initialization – All Pages**, and skip the snippet below.
+
+Otherwise put the Doruva Consent snippet **above** the GTM snippet. The default reaches the dataLayer first, and each choice pushes:
 
 ```js
 { event: 'doruva_consent_update', doruva_consent: { necessary: true, functional: false, analytics: true, marketing: false } }
