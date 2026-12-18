@@ -27,7 +27,7 @@ Most banners still load Google Analytics before anyone clicks, hide "Reject" beh
 
 ## Quick start
 
-1. Download `doruva-consent.min.js` and `doruva-consent.min.css` from the [latest release](https://github.com/doruva/doruva-consent/releases/latest) and put them on **your own server**. (A CDN such as jsDelivr works too, but it sends every visitor's IP address to a third party before consent.)
+1. Download `doruva-consent.min.js` and `doruva-consent.min.css` from the [latest release](https://github.com/doruva/doruva-consent/releases/latest) and put them on **your own server**. (A CDN works too, for example `https://cdn.jsdelivr.net/npm/doruva-consent@1/dist/doruva-consent.min.js`, but it sends every visitor's IP address to a third party before consent.)
 2. Add this as the **first thing in `<head>`**, before any analytics or ad tag:
 
 ```html
