@@ -3,7 +3,7 @@
  * Plugin Name:       Doruva Consent
  * Plugin URI:        https://github.com/doruva/doruva-consent
  * Description:       Free KVKK and GDPR cookie consent with Google Consent Mode v2: blocks analytics, advertising and embeds until the visitor allows them, keeps consent records and builds the cookie policy.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            Doruva
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DORUVA_CONSENT_VERSION', '1.1.0' );
+define( 'DORUVA_CONSENT_VERSION', '1.1.1' );
 define( 'DORUVA_CONSENT_FILE', __FILE__ );
 define( 'DORUVA_CONSENT_BASENAME', plugin_basename( __FILE__ ) );
 define( 'DORUVA_CONSENT_URL', plugin_dir_url( __FILE__ ) );
@@ -44,6 +44,7 @@ register_deactivation_hook(
 	}
 );
 
+// bundled-translations:start (left out of the WordPress.org package, which gets its translations from translate.wordpress.org).
 add_action(
 	'init',
 	static function () {
@@ -52,6 +53,7 @@ add_action(
 	},
 	0
 );
+// bundled-translations:end
 
 add_action(
 	'plugins_loaded',

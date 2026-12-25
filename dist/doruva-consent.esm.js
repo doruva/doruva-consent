@@ -1,4 +1,4 @@
-/*! Doruva Consent 1.1.0 | GPL-2.0-or-later | https://github.com/doruva/doruva-consent */
+/*! Doruva Consent 1.1.1 | GPL-2.0-or-later | https://github.com/doruva/doruva-consent */
 
 // src/storage.js
 var KEY = "doruva_consent";
@@ -693,7 +693,7 @@ function sendVendorUpdate(cfg, c, previous) {
 }
 
 // src/index.js
-var VERSION = true ? "1.1.0" : "dev";
+var VERSION = true ? "1.1.1" : "dev";
 var DEFAULT_CATEGORIES = ["necessary", "functional", "analytics", "marketing"];
 function normaliseCategories(list) {
   const src = Array.isArray(list) && list.length ? list : DEFAULT_CATEGORIES;

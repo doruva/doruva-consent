@@ -4,7 +4,7 @@ Tags: cookie consent, kvkk, gdpr, consent mode, cookie banner
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,9 +12,9 @@ Free KVKK and GDPR cookie consent with Google Consent Mode v2. Blocks analytics,
 
 == Description ==
 
-Doruva Consent shows a clear cookie banner and makes sure nothing that needs consent runs before the visitor allows it. It follows the Turkish Personal Data Protection Authority's cookie guide (KVKK, *Çerez Uygulamaları Hakkında Rehber*, July 2025 edition), the EDPB cookie banner report and Google's EU User Consent Policy. Every feature is free; there is no Pro version.
+Doruva Consent shows a clear cookie banner and holds back the services you select until the visitor allows them. It is designed around the Turkish Personal Data Protection Authority's cookie guide (KVKK, *Çerez Uygulamaları Hakkında Rehber*, July 2025 edition), the EDPB cookie banner report and Google's EU User Consent Policy. Every feature is free; there is no Pro version.
 
-= Consent done right =
+= Consent =
 
 * **Accept all, Reject all and Cookie settings on the first layer**, with the same colour, size and font. No pre-ticked boxes, no "by using this site you accept".
 * **Per-purpose choices:** Functional, Analytics and Marketing start switched off. Necessary cookies are shown as always on and never asked for.
@@ -44,7 +44,7 @@ The banner is the open-source Doruva Consent library. The same library works on 
 
 = Important =
 
-Doruva Consent helps you collect and prove consent; it is not legal advice. Complete the generated policy with your company details and have it reviewed. A cookie banner cannot make a continuous transfer of data abroad lawful on its own: under KVKK article 9 (as amended in 2024) you also need a transfer mechanism such as a standard contract with the provider.
+Doruva Consent is a tool that helps you ask for consent and record it. No plugin can make a site legally compliant by itself, and this one does not guarantee it; it is not legal advice. Complete the generated policy with your company details and have it reviewed. A cookie banner cannot make a continuous transfer of data abroad lawful on its own: under KVKK article 9 (as amended in 2024) you also need a transfer mechanism such as a standard contract with the provider.
 
 Showing personalised AdSense, Ad Manager or AdMob ads to visitors in the EEA, UK or Switzerland requires a Google-certified IAB TCF consent tool; this plugin is not one. Without it those products show non-personalised or limited ads.
 
@@ -61,15 +61,15 @@ To block a script the scan does not know, change its tag to `<script type="text/
 
 = Does it slow my site down? =
 
-No. The banner is one small script and stylesheet loaded from your own site, with no external requests and no jQuery.
+No. The banner is one small script and stylesheet loaded from your own site, without jQuery.
 
 = Does it send any data to Doruva or anyone else? =
 
-No. Consent records are stored in your own database. The plugin makes no external requests.
+No. Consent records are stored in your own database. The plugin makes no external requests. **Scan the site** only loads pages of your own site.
 
 = Can visitors from outside Türkiye see it in English? =
 
-Yes. The banner follows the site language and ships with Turkish and English texts. All texts can be changed under Settings > Cookie Consent > Texts.
+Yes. The banner follows the site language and has built-in Turkish and English texts. All texts can be changed under Settings > Cookie Consent > Texts.
 
 = I use Google Tag Manager. What should I do? =
 
@@ -85,7 +85,15 @@ Basic is the safe choice for KVKK: Google receives nothing before consent. Advan
 
 == External services ==
 
-This plugin does not connect to any external service. It only changes how the third-party services already on your site are loaded, so they run after the visitor's consent. The optional link "How Google uses this data" points to Google's page https://business.safety.google/privacy/ and is opened only when a visitor clicks it.
+This plugin does not connect to any external service and sends no data to anyone. It adds no third-party script or embed to your site.
+
+* **Services your site already uses.** The code contains addresses such as `googletagmanager.com`, `connect.facebook.net`, `clarity.ms`, `bat.bing.com`, `static.hotjar.com`, `analytics.tiktok.com`, `snap.licdn.com`, `mc.yandex.ru`, `youtube.com`, `player.vimeo.com` and `google.com/maps`. They are only used to recognise tags and embeds that you, your theme or another plugin added, so they can wait for consent. After the visitor allows a category, the browser loads those tags as it would without this plugin. Their terms and privacy policies are the ones of the services you chose to use.
+* **Consent signals.** If Google, Microsoft, Meta or TikTok tags are on the page, the visitor's choice is passed to them in the browser through their own consent functions (for example Google Consent Mode).
+* **Link to Google.** The optional link "How Google uses this data" and a link on the settings screen point to Google's page https://business.safety.google/privacy/. It opens only when someone clicks it. Google's terms: https://policies.google.com/terms, privacy policy: https://policies.google.com/privacy.
+
+== Source code ==
+
+The banner script is built from the open-source library at https://github.com/doruva/doruva-consent (folder `src`, built with `npm install` and `npm run build`). The readable versions `assets/doruva-consent.js` and `assets/doruva-consent.css` are included next to the minified files and are used when `SCRIPT_DEBUG` is on.
 
 == Screenshots ==
 
@@ -96,6 +104,13 @@ This plugin does not connect to any external service. It only changes how the th
 5. Consent records.
 
 == Changelog ==
+
+= 1.1.1 =
+* Fixed: consent records were not saved on MySQL and MariaDB, and the error was not reported. Records are now saved; decisions made with earlier versions could not be recorded.
+* The banner script is printed through the WordPress script API.
+* CSV export protects spreadsheet programs from formulas.
+* Uninstalling also removes temporary data; embed placeholder buttons have rounded corners.
+* Clearer notes on external services and legal responsibility.
 
 = 1.1.0 =
 * Consent library 1.1.0 (adds the cssUrl option used by the Google Tag Manager template).

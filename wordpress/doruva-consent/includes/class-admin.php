@@ -227,9 +227,10 @@ class Admin {
 			'records'  => __( 'Consent records', 'doruva-consent' ),
 		);
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Tab switch only.
-		$tab = isset( $_GET['tab'] ) && isset( $tabs[ sanitize_key( $_GET['tab'] ) ] ) ? sanitize_key( $_GET['tab'] ) : 'general';
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'general';
+		$tab = isset( $tabs[ $tab ] ) ? $tab : 'general';
 		echo '<div class="wrap dc-admin"><h1>' . esc_html__( 'Cookie Consent', 'doruva-consent' ) . ' <span class="dc-ver">' . esc_html( DORUVA_CONSENT_VERSION ) . '</span></h1>';
-		echo '<p class="dc-lead">' . esc_html__( 'KVKK and GDPR compliant cookie consent with Google Consent Mode v2. Nothing that needs consent runs before the visitor allows it.', 'doruva-consent' ) . '</p>';
+		echo '<p class="dc-lead">' . esc_html__( 'Cookie consent for KVKK and GDPR with Google Consent Mode v2. The services you select wait until the visitor allows them.', 'doruva-consent' ) . '</p>';
 		$this->notices( $s );
 		echo '<nav class="nav-tab-wrapper">';
 		foreach ( $tabs as $id => $label ) {

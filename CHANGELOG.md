@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.1] - 2026-12-26
+
+- WordPress plugin: consent records were not saved on MySQL and MariaDB in 1.0.0 and 1.1.0, and the error was not reported. Records are now saved and a failed save returns an error.
+- WordPress plugin: script printed through the WordPress script API, formula-safe CSV export, complete clean-up on uninstall.
+- The button in embed placeholders has the same rounded corners as the banner buttons.
+
 ## [1.1.0] - 2026-12-18
 
 - New `cssUrl` option loads the stylesheet, for setups that can add only one script.

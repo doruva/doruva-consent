@@ -76,7 +76,9 @@ class Log {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'store' ),
-				// Visitors are not logged in; the record holds no secret and is rate limited.
+				// Public on purpose: visitors who are not logged in save their own choice here. The route only
+				// adds a row (it returns no data and changes nothing else), every field is validated and
+				// requests are rate limited. A nonce would break on cached pages.
 				'permission_callback' => '__return_true',
 			)
 		);
@@ -121,15 +123,16 @@ class Log {
 		if ( ! is_array( $body ) ) {
 			return new \WP_Error( 'doruva_consent_invalid', 'Invalid body.', array( 'status' => 400 ) );
 		}
-		$id = isset( $body['id'] ) ? (string) $body['id'] : '';
+		$id = isset( $body['id'] ) && is_string( $body['id'] ) ? $body['id'] : '';
 		if ( ! preg_match( '/^[a-f0-9]{16,32}$/', $id ) ) {
 			return new \WP_Error( 'doruva_consent_invalid', 'Invalid id.', array( 'status' => 400 ) );
 		}
 		// Two limits: per consent ID (one visitor clicking repeatedly) and a generous one per
 		// network, since many visitors can share an address (mobile carriers, offices, proxies).
+		$ip     = self::truncated_ip();
 		$limits = array(
 			'doruva_consent_rl_id_' . md5( $id )                   => 10,
-			'doruva_consent_rl_ip_' . md5( self::truncated_ip() ) => (int) apply_filters( 'doruva_consent_log_rate_limit', 300 ),
+			'doruva_consent_rl_ip_' . md5( $ip )            => (int) apply_filters( 'doruva_consent_log_rate_limit', 300 ),
 		);
 		foreach ( $limits as $key => $max ) {
 			if ( (int) get_transient( $key ) >= $max ) {
@@ -146,16 +149,16 @@ class Log {
 				$choices[ $cat ] = $body['choices'][ $cat ] ? 1 : 0;
 			}
 		}
-		$method = isset( $body['method'] ) ? preg_replace( '/[^a-z_]/', '', strtolower( (string) $body['method'] ) ) : '';
-		$url    = isset( $body['url'] ) ? esc_url_raw( (string) $body['url'] ) : '';
+		$method = isset( $body['method'] ) && is_string( $body['method'] ) ? preg_replace( '/[^a-z_]/', '', strtolower( $body['method'] ) ) : '';
+		$url    = isset( $body['url'] ) && is_string( $body['url'] ) ? esc_url_raw( $body['url'] ) : '';
 		$path   = (string) wp_parse_url( $url, PHP_URL_PATH );
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Own table, write only.
-		$wpdb->insert(
+		$saved = $wpdb->insert(
 			self::table(),
 			array(
 				'consent_id' => $id,
-				'revision'   => max( 1, absint( $body['revision'] ?? 1 ) ),
+				'revision'   => max( 1, isset( $body['revision'] ) && is_scalar( $body['revision'] ) ? absint( $body['revision'] ) : 1 ),
 				'choices'    => wp_json_encode( $choices ),
 				'method'     => substr( $method, 0, 40 ),
 				'url'        => substr( $path, 0, 255 ),
@@ -164,6 +167,9 @@ class Log {
 			),
 			array( '%s', '%d', '%s', '%s', '%s', '%s', '%s' )
 		);
+		if ( ! $saved ) {
+			return new \WP_Error( 'doruva_consent_not_saved', 'The record could not be saved.', array( 'status' => 500 ) );
+		}
 		return new \WP_REST_Response( null, 204 );
 	}
 
@@ -195,6 +201,17 @@ class Log {
 	}
 
 	/**
+	 * Keep spreadsheet programs from reading a value sent by a visitor as a formula.
+	 *
+	 * @param string $value Value.
+	 * @return string
+	 */
+	public static function csv_cell( $value ) {
+		$value = (string) $value;
+		return '' !== $value && false !== strpos( "=+-@\t\r", $value[0] ) ? "'" . $value : $value;
+	}
+
+	/**
 	 * CSV export.
 	 */
 	public function export() {
@@ -213,7 +230,7 @@ class Log {
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- UTF-8 BOM for Excel.
 		fputcsv( $out, array( 'consent_id', 'revision', 'choices', 'method', 'url', 'ip_truncated', 'created_at_utc' ) );
 		foreach ( (array) $rows as $row ) {
-			fputcsv( $out, $row );
+			fputcsv( $out, array_map( array( __CLASS__, 'csv_cell' ), $row ) );
 		}
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- See above.
 		exit;

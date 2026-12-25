@@ -145,17 +145,15 @@ class Frontend {
 			return;
 		}
 		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
-		wp_print_inline_script_tag(
+		wp_register_script( 'doruva-consent', DORUVA_CONSENT_URL . 'assets/doruva-consent' . $suffix . '.js', array(), DORUVA_CONSENT_VERSION, false );
+		wp_add_inline_script(
+			'doruva-consent',
 			'window.doruvaConsentConfig=' . wp_json_encode( self::config(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . ';',
-			array( 'id' => 'doruva-consent-config' )
+			'before'
 		);
-		// Printed at wp_head priority -1000 so the Google Consent Mode default runs before any tag in <head>.
-		wp_print_script_tag(
-			array(
-				'id'  => 'doruva-consent-js',
-				'src' => DORUVA_CONSENT_URL . 'assets/doruva-consent' . $suffix . '.js?ver=' . DORUVA_CONSENT_VERSION,
-			)
-		);
+		// Enqueued scripts print at wp_head priority 9. This one prints now (-1000), so the Google
+		// Consent Mode default runs before any tag that a theme or plugin adds to <head>.
+		wp_scripts()->do_items( array( 'doruva-consent' ) );
 	}
 
 	/**
@@ -168,7 +166,7 @@ class Frontend {
 		$suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 		wp_enqueue_style( 'doruva-consent', DORUVA_CONSENT_URL . 'assets/doruva-consent' . $suffix . '.css', array(), DORUVA_CONSENT_VERSION );
 		wp_add_inline_style( 'doruva-consent', '.doruva-cookie-table__scroll{overflow-x:auto;margin:0 0 1.5em}.doruva-cookie-table table{width:100%;border-collapse:collapse;font-size:.92em}.doruva-cookie-table th,.doruva-cookie-table td{border:1px solid rgba(127,127,127,.35);padding:.5em .7em;text-align:left;vertical-align:top}.doruva-cookie-table th{font-weight:600}.doruva-cookie-table code{white-space:nowrap}' );
-		$accent = Settings::get( 'accent' );
+		$accent = sanitize_hex_color( (string) Settings::get( 'accent' ) );
 		if ( $accent && '#0e7a57' !== $accent ) {
 			wp_add_inline_style( 'doruva-consent', '.dc-root,.dc-placeholder{--dc-accent:' . $accent . ';}' );
 		}

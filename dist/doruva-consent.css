@@ -1,4 +1,4 @@
-/*! Doruva Consent 1.1.0 | GPL-2.0-or-later | https://github.com/doruva/doruva-consent */
+/*! Doruva Consent 1.1.1 | GPL-2.0-or-later | https://github.com/doruva/doruva-consent */
 /* src/styles.css */
 .dc-root {
   --dc-bg: #ffffff;
@@ -137,7 +137,7 @@
 .dc-btn {
   appearance: none;
   border: 1px solid transparent;
-  border-radius: calc(var(--dc-radius) - 4px);
+  border-radius: calc(var(--dc-radius, 14px) - 4px);
   padding: 10px 16px;
   font: inherit;
   font-weight: 600;
